@@ -1,6 +1,6 @@
 # Material 3 components, part 2 (FABs to radio button)
 
-Snapshot date: 2026-11-17. Base URL: https://m3.material.io/
+Snapshot date: 2026-12-22. Base URL: https://m3.material.io/
 A source `path` maps to `https://m3.material.io/<path>` (use the page's `source_url` when in doubt).
 Distilled from Material Design 3 documentation (Apache 2.0 / CC BY 4.0); see NOTICE.md.
 On the web, 1dp is treated as 1 CSS px. Tiers: F = floor, C = core M3, E = Expressive-only/optional/platform-specific.
@@ -69,13 +69,13 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 **Review checks:** one FAB; lower right on compact/medium; not covered by badges.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| FAB-01 | Sizes | 56 / 80 / 96dp square | C | components/floating-action-button/specs@2026-07-27 |
-| FAB-02 | Size by window | FAB for compact; medium (most recommended) for compact/medium; large in any window, best expanded+ | E | components/floating-action-button/guidelines@2026-07-27 |
-| FAB-03 | Purpose | one constructive primary action; no destructive actions | C | components/floating-action-button/guidelines@2026-07-27 |
-| FAB-04 | Icon contrast | at least 3:1 with container | F | components/floating-action-button/accessibility@2026-07-27 |
-| FAB-05 | Never disabled | remove when action unavailable | F | components/floating-action-button/accessibility@2026-07-27 |
-| FAB-06 | Placement | compact/medium: best lower right (left/center/right allowed, above or nested in nav bar); expanded: consider upper left, e.g. in rail | C | components/floating-action-button/guidelines@2026-07-27 |
-| FAB-07 | Not recommended styles | small FAB and surface color style; with non-default colors the state layer matches the icon color | E | components/floating-action-button/specs@2026-07-27 |
+| FAB-01 | Sizes | 56 / 80 / 96dp square | C | components/floating-action-button/specs@2026-12-02 |
+| FAB-02 | Size by window | FAB for compact; medium (most recommended) for compact/medium; large in any window, best expanded+ | E | components/floating-action-button/guidelines@2026-12-02 |
+| FAB-03 | Purpose | one constructive primary action; no destructive actions | C | components/floating-action-button/guidelines@2026-12-02 |
+| FAB-04 | Icon contrast | at least 3:1 with container | F | components/floating-action-button/accessibility@2026-12-02 |
+| FAB-05 | Never disabled | remove when action unavailable | F | components/floating-action-button/accessibility@2026-12-02 |
+| FAB-06 | Placement | compact/medium: best lower right (left/center/right allowed, above or nested in nav bar); expanded: consider upper left, e.g. in rail | C | components/floating-action-button/guidelines@2026-12-02 |
+| FAB-07 | Not recommended styles | small FAB and surface color style; with non-default colors the state layer matches the icon color | E | components/floating-action-button/specs@2026-12-02 |
 
 ## Icon buttons
 **Use:** Common actions (default) or on/off actions (toggle) shown as an icon.
@@ -112,6 +112,7 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 - Do use gaps for contained lists, dividers only if needed.
 - Don't mix checkboxes into single-select or radios into multi-select; no nested actions there.
 - Don't use more than one selection interaction per item.
+- Don't make a trailing icon tappable: icons show status; actions use an icon button (LST-12).
 **Accessibility:**
 - Selection needs a non-color cue.
 - Arrow keys move (wrap); Space/Enter activates; selected item focused first.
@@ -120,17 +121,19 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 **Review checks:** heights from the set; consistent alignment; selection visible without color.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| LST-01 | Item height | 56 / 72 / 88dp for 1 / 2 / 3 lines | C | components/lists/specs@2026-08-06 |
-| LST-02 | Type roles | label body-large; supporting body-medium; trailing label-small | C | components/lists/specs@2026-08-06 |
-| LST-03 | Spacing | 16dp side padding; 12dp gap; icon 24 (Expressive 20), avatar 40, image 56 | C | components/lists/specs@2026-08-06 |
-| LST-04 | Selection cue | not color alone: radio/checkbox, icon, or non-color style | F | components/lists/accessibility@2026-08-06 |
-| LST-05 | Control match | radio = single, checkbox/switch = multi | C | components/lists/guidelines@2026-08-06 |
-| LST-06 | Separators | 2dp gaps if contained; 1dp dividers if uncontained | C | components/lists/specs@2026-08-06 |
-| LST-07 | Keyboard | arrows navigate with wrap; Space/Enter activate | F | components/lists/accessibility@2026-08-06 |
-| LST-08 | Variant | expressive list recommended for new designs; baseline not recommended in Expressive | E | components/lists/specs@2026-08-06 |
-| LST-09 | Shape morph | unselected 4dp inner / 16dp outer corners; selected 16dp all round | E | components/lists/specs@2026-08-06 |
-| LST-10 | Roles and labels | web: listbox container labeled with selection type, option items with selected state; Android: radio button or checkbox role; item label = label plus supporting text | F | components/lists/accessibility@2026-08-06 |
-| LST-11 | Swipe alternative | swipeable items offer another way to reach hidden actions (e.g. more icon) | F | components/lists/accessibility@2026-08-06 |
+| LST-01 | Item height | 56 / 72 / 88dp for 1 / 2 / 3 lines | C | components/lists/specs@2026-12-08 |
+| LST-02 | Type roles | label body-large; supporting body-medium; trailing label-small | C | components/lists/specs@2026-12-08 |
+| LST-03 | Spacing | 16dp side padding; 12dp gap; icon 24 (Expressive 20), avatar 40, image 56 | C | components/lists/specs@2026-12-08 |
+| LST-04 | Selection cue | not color alone: radio/checkbox, icon, or non-color style | F | components/lists/accessibility@2026-12-08 |
+| LST-05 | Control match | radio = single, checkbox/switch = multi | C | components/lists/guidelines@2026-12-08 |
+| LST-06 | Separators | 2dp gaps if contained; 1dp dividers if uncontained | C | components/lists/specs@2026-12-08 |
+| LST-07 | Keyboard | arrows navigate with wrap; Space/Enter activate | F | components/lists/accessibility@2026-12-08 |
+| LST-08 | Variant | expressive list recommended for new designs; baseline not recommended in Expressive | E | components/lists/specs@2026-12-08 |
+| LST-09 | Shape morph | unselected 4dp inner / 16dp outer corners; selected 16dp all round | E | components/lists/specs@2026-12-08 |
+| LST-10 | Roles and labels | web: listbox container labeled with selection type, option items with selected state; Android: radio button or checkbox role; item label = label plus supporting text | F | components/lists/accessibility@2026-12-08 |
+| LST-11 | Swipe alternative | swipeable items offer another way to reach hidden actions (e.g. more icon) | F | components/lists/accessibility@2026-12-08 |
+| LST-12 | Trailing icon vs action | a trailing icon only shows status (locked, pinned) and is not interactive; a trailing action is an icon button, a setting is a selection control | C | components/lists/guidelines@2026-12-08 |
+| LST-13 | Trailing actions | secondary actions sit in the trailing position, two or three at most; badges in list items are not supported on web | C | components/lists/guidelines@2026-12-08 |
 
 ## Loading indicator
 **Use:** Expressive morphing-shape indicator for short waits (200ms-5s). Expressive only.
@@ -162,6 +165,7 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 **Do / Don't:**
 - Do group with a divider or 1-2 gaps; no gaps in scrolling menus or on web.
 - Do show unavailable items disabled, not removed.
+- Do pair with a text field (combo box) when the list is long.
 - Don't put buttons or switches in items.
 - Don't overuse vibrant.
 **Accessibility:**
@@ -172,15 +176,16 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 **Review checks:** selection cue; disabled not hidden; no nested buttons; stays on screen.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| MNU-01 | Item size | M3 baseline 48dp, 12dp padding, icon 24; Expressive 44dp, 16dp padding, icon 20; label-large | C | components/menus/specs@2026-07-28 |
-| MNU-02 | Container | M3 corner 4dp; Expressive corner large; level2 | C | components/menus/specs@2026-07-28 |
-| MNU-03 | Vibrant | tertiary mapping is high emphasis; use sparingly | E | components/menus/guidelines@2026-07-28 |
-| MNU-04 | Selected cue | 3:1 color difference plus second cue | F | components/menus/accessibility@2026-07-28 |
-| MNU-05 | Slots | targets at least 48dp; one action per item | F | components/menus/accessibility@2026-07-28 |
-| MNU-06 | Focus | first item on open; Escape, outside tap or back closes; focus return and containment: A11-34 | F | components/menus/accessibility@2026-07-28 |
-| MNU-07 | Variant | vertical menus recommended for new designs; baseline menu corner 4dp, width 112-280dp | E | components/menus/specs@2026-07-28 |
-| MNU-08 | Gaps | 1-2 gaps max, fixed size; none in scrollable menus; web uses dividers | C | components/menus/guidelines@2026-07-28 |
-| MNU-09 | Labels | item label equals item text; icon beside text is decorative; web role menuitem | F | components/menus/accessibility@2026-07-28 |
+| MNU-01 | Item size | M3 baseline 48dp, 12dp padding, icon 24; Expressive 44dp, 16dp padding, icon 20; label-large | C | components/menus/specs@2026-11-23 |
+| MNU-02 | Container | M3 corner 4dp; Expressive corner large; level2 | C | components/menus/specs@2026-11-23 |
+| MNU-03 | Vibrant | tertiary mapping is high emphasis; use sparingly | E | components/menus/guidelines@2026-11-23 |
+| MNU-04 | Selected cue | 3:1 color difference plus second cue | F | components/menus/accessibility@2026-11-23 |
+| MNU-05 | Slots | targets at least 48dp; one action per item | F | components/menus/accessibility@2026-11-23 |
+| MNU-06 | Focus | first item on open; Escape, outside tap or back closes; focus return and containment: A11-34 | F | components/menus/accessibility@2026-11-23 |
+| MNU-07 | Variant | vertical menus recommended for new designs; baseline menu corner 4dp, width 112-280dp | E | components/menus/specs@2026-11-23 |
+| MNU-08 | Gaps | 1-2 gaps max, fixed size; none in scrollable menus; web uses dividers | C | components/menus/guidelines@2026-11-23 |
+| MNU-09 | Labels | item label equals item text; icon beside text is decorative; web role menuitem | F | components/menus/accessibility@2026-11-23 |
+| MNU-10 | Combo box | a menu paired with a text field highlights the nearest match or filters to matching items as text is entered (combo box pattern) | C | components/menus/guidelines@2026-11-23 |
 
 ## Navigation bar
 **Use:** Bottom switcher for 3-5 top-level destinations on compact and medium windows.
@@ -199,16 +204,16 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 **Review checks:** 3-5 items; one active; labels on all; heights match variant.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| NVB-01 | Count | 3-5 items, exactly one active | C | components/navigation-bar/guidelines@2026-07-28 |
-| NVB-02 | Container height | M3 80dp; Expressive flexible 64dp | C | components/navigation-bar/specs@2026-07-28 |
-| NVB-03 | Indicator | M3 64x32dp; flexible vertical 56x32dp; horizontal 40dp high | C | components/navigation-bar/specs@2026-07-28 |
-| NVB-04 | Active vs inactive | filled icon + bold label vs outlined icon + medium label | C | components/navigation-bar/accessibility@2026-07-28 |
-| NVB-05 | Icon contrast | at least 3:1 with container | F | components/navigation-bar/guidelines@2026-07-28 |
-| NVB-06 | Window class | compact and medium only; vertical items compact, horizontal medium | C | components/navigation-bar/guidelines@2026-07-28 |
-| NVB-07 | Text scaling | label fully visible to 2x | F | components/navigation-bar/accessibility@2026-07-28 |
-| NVB-08 | No swipe between destinations | Swiping the screen does not move between navigation bar destinations; keep swipe for related items (carousel cards) or item actions (archive). Swiping between tab panels is a tabs behavior, not this | C | components/navigation-bar/guidelines@2026-07-28 |
-| NVB-09 | Color roles | container surface-container; active indicator secondary-container; active icon on-secondary-container; inactive icon and label on-surface-variant; active label secondary (flexible, `md.comp.nav-bar`) or on-surface (baseline, `md.comp.navigation-bar`); focus indicator secondary (baseline token) | C | components/navigation-bar/specs@2026-07-28 |
-| NVB-10 | Labels | required on every item, 1-2 words; no wrap, truncation or shrinking at default size | C | components/navigation-bar/guidelines@2026-07-28 |
+| NVB-01 | Count | 3-5 items, exactly one active | C | components/navigation-bar/guidelines@2026-08-18 |
+| NVB-02 | Container height | M3 80dp; Expressive flexible 64dp | C | components/navigation-bar/specs@2026-08-18 |
+| NVB-03 | Indicator | M3 64x32dp; flexible vertical 56x32dp; horizontal 40dp high | C | components/navigation-bar/specs@2026-08-18 |
+| NVB-04 | Active vs inactive | filled icon + bold label vs outlined icon + medium label | C | components/navigation-bar/accessibility@2026-08-18 |
+| NVB-05 | Icon contrast | at least 3:1 with container | F | components/navigation-bar/guidelines@2026-08-18 |
+| NVB-06 | Window class | compact and medium only; vertical items compact, horizontal medium | C | components/navigation-bar/guidelines@2026-08-18 |
+| NVB-07 | Text scaling | label fully visible to 2x | F | components/navigation-bar/accessibility@2026-08-18 |
+| NVB-08 | No swipe between destinations | Swiping the screen does not move between navigation bar destinations; keep swipe for related items (carousel cards) or item actions (archive). Swiping between tab panels is a tabs behavior, not this | C | components/navigation-bar/guidelines@2026-08-18 |
+| NVB-09 | Color roles | container surface-container; active indicator secondary-container; active icon on-secondary-container; inactive icon and label on-surface-variant; active label secondary (flexible, `md.comp.nav-bar`) or on-surface (baseline, `md.comp.navigation-bar`); focus indicator secondary (baseline token) | C | components/navigation-bar/specs@2026-08-18 |
+| NVB-10 | Labels | required on every item, 1-2 words; no wrap, truncation or shrinking at default size | C | components/navigation-bar/guidelines@2026-08-18 |
 
 ## Navigation drawer
 **Use:** Side destination list for 5+ destinations or deep hierarchy. Not recommended in Expressive (use expanded rail).
@@ -300,10 +305,10 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, large-increa
 **Review checks:** visible label on each; max five; one selected or explicit none.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| RAD-01 | Geometry | icon 20dp, state layer 40dp, target 48dp | F | components/radio-button/specs@2026-07-17 |
-| RAD-02 | Colors | selected primary; unselected on-surface-variant | C | components/radio-button/specs@2026-07-17 |
-| RAD-03 | Label | each radio has adjacent text; label selects | F | components/radio-button/guidelines@2026-07-17 |
-| RAD-04 | Count | five or fewer, vertical, single choice | C | components/radio-button/guidelines@2026-07-17 |
-| RAD-05 | Keyboard | arrows move and select with wrap | F | components/radio-button/accessibility@2026-07-17 |
-| RAD-06 | Label color | adjacent label on-surface, unchanged by selection or interaction | C | components/radio-button/specs@2026-07-17 |
-| RAD-07 | Opt-out | a selected group cannot be cleared; provide a none option or a clear selection control | C | components/radio-button/accessibility@2026-07-17 |
+| RAD-01 | Geometry | icon 20dp, state layer 40dp, target 48dp | F | components/radio-button/specs@2026-08-04 |
+| RAD-02 | Colors | selected primary; unselected on-surface-variant | C | components/radio-button/specs@2026-08-04 |
+| RAD-03 | Label | each radio has adjacent text; label selects | F | components/radio-button/guidelines@2026-08-04 |
+| RAD-04 | Count | five or fewer, vertical, single choice | C | components/radio-button/guidelines@2026-08-04 |
+| RAD-05 | Keyboard | arrows move and select with wrap | F | components/radio-button/accessibility@2026-08-04 |
+| RAD-06 | Label color | adjacent label on-surface, unchanged by selection or interaction | C | components/radio-button/specs@2026-08-04 |
+| RAD-07 | Opt-out | a selected group cannot be cleared; provide a none option or a clear selection control | C | components/radio-button/accessibility@2026-08-04 |

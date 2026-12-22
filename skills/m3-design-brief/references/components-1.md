@@ -1,6 +1,6 @@
 # Material 3 components, part 1 (app bars to divider)
 
-Snapshot date: 2026-11-17. Base URL: https://m3.material.io/
+Snapshot date: 2026-12-22. Base URL: https://m3.material.io/
 A source `path` maps to `https://m3.material.io/<path>` (use the page's `source_url` when in doubt).
 Distilled from Material Design 3 documentation (Apache 2.0 / CC BY 4.0); see NOTICE.md.
 On the web, 1dp is treated as 1 CSS px. Tiers: F = floor, C = core M3, E = Expressive-only/optional/platform-specific.
@@ -60,13 +60,13 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 ## Bottom sheets
 **Use:** Secondary content anchored at the bottom in compact/medium windows; standard (coexists) or modal (blocks).
-**Dimensions & shape:** Top corners extra-large 28dp; full width up to 640dp; top margin 72dp; in windows wider than 640dp, 56dp top and side margins. Drag handle 32x4dp, 22dp padding above/below, 48dp-tall hit area; modal initial height capped at 50% of screen.
+**Dimensions & shape:** Top corners extra-large 28dp; full width up to 640dp; top margin 72dp; in windows wider than 640dp, 56dp top and side margins. Drag handle 32x4dp, 16dp padding above/below, 48dp-tall hit area; modal initial height capped at 50% of screen.
 **Color roles:** container surface-container-low, elevation level1; drag handle on-surface-variant at 0.4 opacity; focus indicator secondary.
 **Do / Don't:**
 - Do offer scrim tap, swipe down and an item action as dismissals for modal sheets.
 - Do show a close affordance on full-screen modal sheets.
 - Do give a button alternative if multiple heights exist without a drag handle.
-- Don't use modal sheets on desktop-class windows; use a side sheet.
+- Don't use modal sheets on desktop-class windows; use a context menu, side sheet or dialog (DSK-03).
 - Don't make the sheet's content the app's main content.
 **Accessibility:**
 - Resizing needs a single-pointer alternative; handle toggles heights on Space/Enter.
@@ -74,13 +74,13 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 **Review checks:** 28dp top radius; handle 32x4 with 48dp target when interactive (BSH-02); modal opens at most 50% tall; scrim present for modal; width capped at 640dp with 56dp margins on wide windows.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| BSH-01 | Container shape and color | top corner 28dp (extra-large); surface-container-low; elevation level1 | C | components/bottom-sheets/specs@2026-07-28 |
-| BSH-02 | Drag handle, when interactive | Applies when the sheet is user-resizable and the handle is present: 48dp-tall interactive area at the top of the sheet, Tab stop with role button, only the handle labelled, Space/Enter cycles heights (BSH-05). Look: 32x4dp, on-surface-variant at 0.4 opacity. A decorative handle on a non-resizable sheet is not a target: hide it from assistive tech and judge only its look, as tier C | F | components/bottom-sheets/accessibility@2026-07-28, components/bottom-sheets/specs@2026-07-28 |
-| BSH-03 | Max width | 640dp on larger windows | C | components/bottom-sheets/overview@2026-07-28 |
-| BSH-04 | Modal initial height | at most 50% of screen height | C | components/bottom-sheets/guidelines@2026-07-28 |
-| BSH-05 | Drag alternative | any drag-to-resize needs a single-pointer alternative (handle press cycles heights) | F | components/bottom-sheets/accessibility@2026-07-28 |
-| BSH-06 | Modal dismissal | Modal sheet closes by tapping the scrim, swiping down, an item action, or a close affordance in its app bar; a full-screen modal sheet must show a close affordance; Android predictive back closes it. Keyboard (Escape) and focus return are floor rules: A11-11, A11-34 | C | components/bottom-sheets/guidelines@2026-07-28 |
-| BSH-07 | Margins | top margin 72dp; window wider than 640dp: 56dp top and 56dp start/end margins; drag handle centered with 22dp top/bottom padding | C | components/bottom-sheets/specs@2026-07-28 |
+| BSH-01 | Container shape and color | top corner 28dp (extra-large); surface-container-low; elevation level1 | C | components/bottom-sheets/specs@2026-12-03 |
+| BSH-02 | Drag handle, when interactive | Applies when the sheet is user-resizable and the handle is present: 48dp-tall interactive area at the top of the sheet, Tab stop with role button, only the handle labelled, Space/Enter cycles heights (BSH-05). Look: 32x4dp, on-surface-variant at 0.4 opacity. A decorative handle on a non-resizable sheet is not a target: hide it from assistive tech and judge only its look, as tier C | F | components/bottom-sheets/accessibility@2026-12-03, components/bottom-sheets/specs@2026-12-03 |
+| BSH-03 | Max width | 640dp on larger windows | C | components/bottom-sheets/overview@2026-12-03 |
+| BSH-04 | Modal initial height | at most 50% of screen height | C | components/bottom-sheets/guidelines@2026-12-03 |
+| BSH-05 | Drag alternative | any drag-to-resize needs a single-pointer alternative (handle press cycles heights) | F | components/bottom-sheets/accessibility@2026-12-03 |
+| BSH-06 | Modal dismissal | Modal sheet closes by tapping the scrim, swiping down, an item action, or a close affordance in its app bar; a full-screen modal sheet must show a close affordance; Android predictive back closes it. Keyboard (Escape) and focus return are floor rules: A11-11, A11-34 | C | components/bottom-sheets/guidelines@2026-12-03 |
+| BSH-07 | Margins | top margin 72dp; window wider than 640dp: 56dp top and 56dp start/end margins; drag handle centered with 16dp top/bottom padding | C | components/bottom-sheets/specs@2026-12-03 |
 
 ## Button groups
 **Use:** Group related buttons; standard (adjacent buttons react) or connected (replaces segmented button).
@@ -125,19 +125,19 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 **Review checks:** one filled button per view; label single-line sentence case; XS/S target 48dp; heights from the scale.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| BTN-01 | Size scale | height XS 32, S 40, M 56, L 96, XL 136dp; small is default | C | components/buttons/specs@2026-07-24 |
-| BTN-02 | Padding and icon | leading=trailing space 12/16/24/48/64dp; icon 20/20/24/32/40dp | C | components/buttons/specs@2026-07-24 |
-| BTN-03 | Shape | round = full; square = 12/12/16/28/28dp (XS to XL); pressed 8/8/12/16/16dp for both shapes | C | components/buttons/specs@2026-07-24 |
-| BTN-04 | Color roles by style | filled primary; tonal secondary-container; elevated surface-container-low; outlined outline-variant; text no container | C | components/buttons/specs@2026-07-24 |
-| BTN-05 | Disabled | label and icon on-surface at 0.38; container on-surface at 0.1 | C | components/buttons/specs@2026-07-24 |
-| BTN-06 | Label | 1-3 words, sentence case, single line, not truncated | C | components/buttons/guidelines@2026-07-24 |
-| BTN-07 | Emphasis | filled for the single primary action; text for lowest priority; one high-emphasis button per screen | C | components/all-buttons@2026-07-17 |
-| BTN-08 | Contrast | 3:1 vs background (container or label per style) | F | components/buttons/accessibility@2026-07-24 |
-| BTN-09 | Target | XS and S buttons need 48x48dp hit area | F | components/buttons/specs@2026-07-24 |
-| BTN-10 | Sizes and shapes beyond default | XS, M-XL sizes, square shape, toggle morph | E | components/buttons/overview@2026-07-24 |
-| BTN-11 | Toggle colors | selected: elevated/filled primary + on-primary, tonal secondary + on-secondary, outlined inverse-surface + inverse-on-surface; filled unselected surface-container + on-surface-variant; no text toggle | E | components/buttons/specs@2026-07-24 |
-| BTN-12 | Icon count and placement | at most one icon, on the leading side, grouped and centered with the label; never stacked above it | C | components/buttons/guidelines@2026-07-24 |
-| BTN-13 | Icon-label gap | XS 4, S 8, M 8, L 12, XL 16dp | C | components/buttons/specs@2026-07-24 |
+| BTN-01 | Size scale | height XS 32, S 40, M 56, L 96, XL 136dp; small is default | C | components/buttons/specs@2026-12-08 |
+| BTN-02 | Padding and icon | leading=trailing space 12/16/24/48/64dp; icon 20/20/24/32/40dp | C | components/buttons/specs@2026-12-08 |
+| BTN-03 | Shape | round = full; square = 12/12/16/28/28dp (XS to XL); pressed 8/8/12/16/16dp for both shapes | C | components/buttons/specs@2026-12-08 |
+| BTN-04 | Color roles by style | filled primary; tonal secondary-container; elevated surface-container-low; outlined outline-variant; text no container | C | components/buttons/specs@2026-12-08 |
+| BTN-05 | Disabled | label and icon on-surface at 0.38; container on-surface at 0.1 | C | components/buttons/specs@2026-12-08 |
+| BTN-06 | Label | 1-3 words, sentence case, single line, not truncated | C | components/buttons/guidelines@2026-12-08 |
+| BTN-07 | Emphasis | filled for the single primary action; text for lowest priority; one high-emphasis button per screen | C | components/all-buttons@2026-11-17 |
+| BTN-08 | Contrast | 3:1 vs background (container or label per style) | F | components/buttons/accessibility@2026-12-08 |
+| BTN-09 | Target | XS and S buttons need 48x48dp hit area | F | components/buttons/specs@2026-12-08 |
+| BTN-10 | Sizes and shapes beyond default | XS, M-XL sizes, square shape, toggle morph | E | components/buttons/overview@2026-12-08 |
+| BTN-11 | Toggle colors | selected: elevated/filled primary + on-primary, tonal secondary + on-secondary, outlined inverse-surface + inverse-on-surface; filled unselected surface-container + on-surface-variant; no text toggle | E | components/buttons/specs@2026-12-08 |
+| BTN-12 | Icon count and placement | at most one icon, on the leading side, grouped and centered with the label; never stacked above it | C | components/buttons/guidelines@2026-12-08 |
+| BTN-13 | Icon-label gap | XS 4, S 8, M 8, L 12, XL 16dp | C | components/buttons/specs@2026-12-08 |
 
 ## Cards
 **Use:** Container for content and actions about one subject; elevated, filled or outlined.
@@ -181,14 +181,14 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 **Review checks:** Show all present; at most 3 text items in compact; snap behavior matches layout; corners 28dp.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| CAR-01 | Show-all alternative | vertical-scroll pages need Show all button or header arrow (not full-screen) | F | components/carousel/accessibility@2026-08-18 |
-| CAR-02 | Item shape | corner extra-large; container surface | C | components/carousel/specs@2026-08-18 |
-| CAR-03 | Small item width | 40-56dp | C | components/carousel/guidelines@2026-08-18 |
-| CAR-04 | Compact item count | up to 3 items with text | C | components/carousel/guidelines@2026-08-18 |
-| CAR-05 | Scroll mode | snap for multi-browse/hero/full-screen (full-screen must snap); default scroll only for uncontained, which may also snap | C | components/carousel/guidelines@2026-08-18 |
-| CAR-06 | Reduced motion | no parallax, uniform item size | F | components/carousel/accessibility@2026-08-18 |
-| CAR-07 | Layout padding | 16dp leading/trailing (uncontained: leading only), 8dp top/bottom, 8dp between items; full-screen 0dp padding, 16dp between items | C | components/carousel/specs@2026-08-18 |
-| CAR-08 | Focus and labels | initial focus on first item, never the container; item label states position and total count | F | components/carousel/accessibility@2026-08-18 |
+| CAR-01 | Show-all alternative | vertical-scroll pages need Show all button or header arrow (not full-screen) | F | components/carousel/accessibility@2026-11-23 |
+| CAR-02 | Item shape | corner extra-large; container surface | C | components/carousel/specs@2026-11-23 |
+| CAR-03 | Small item width | 40-56dp | C | components/carousel/guidelines@2026-11-23 |
+| CAR-04 | Compact item count | up to 3 items with text | C | components/carousel/guidelines@2026-11-23 |
+| CAR-05 | Scroll mode | snap for multi-browse/hero/full-screen (full-screen must snap); default scroll only for uncontained, which may also snap | C | components/carousel/guidelines@2026-11-23 |
+| CAR-06 | Reduced motion | no parallax, uniform item size | F | components/carousel/accessibility@2026-11-23 |
+| CAR-07 | Layout padding | 16dp leading/trailing (uncontained: leading only), 8dp top/bottom, 8dp between items; full-screen 0dp padding, 16dp between items | C | components/carousel/specs@2026-11-23 |
+| CAR-08 | Focus and labels | initial focus on first item, never the container; item label states position and total count | F | components/carousel/accessibility@2026-11-23 |
 
 ## Checkbox
 **Use:** Select several options, sub-selections, or toggle in desktop contexts.
@@ -214,32 +214,35 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 | CHK-06 | Label color | adjacent text label on-surface, unchanged by selection or interaction | C | components/checkbox/specs@2026-08-12 |
 
 ## Chips
-**Use:** Context options: assist, filter, input, suggestion.
-**Dimensions & shape:** Height 32dp; corner small 8dp; icon 18dp, avatar 24dp; side padding 16dp (8dp with icon); chip gap at least 8dp; target at least 48dp (may extend past container); label at most 20 characters, button typography.
-**Color roles:** outline outline-variant (flat); elevated chips surface-container-low; selected filter secondary-container with on-secondary-container label; unselected filter label on-surface-variant; leading icon primary.
+**Use:** User input and filtering. Expressive variants: filter and input. Baseline variants: filter, input, assist, suggestion; in Expressive, assist and suggestion chips are replaced by extra-small (XS) buttons.
+**Dimensions & shape:** Height 32dp; icon 18dp, avatar 24dp; gap between chips 8dp; target at least 48dp (may extend past container); label at most 20 characters, label-large. Baseline: corner small 8dp (people chips full), 16dp sides (8dp with icon), 8dp between elements. Expressive: corner medium 12dp unselected, full when selected, small 8dp while pressed; people (avatar) chips full in both states; 4dp between elements; sides filter 16dp, input 12dp, avatar side 4dp (icon side: tokens 8dp, measurement table 4dp).
+**Color roles:** outline outline-variant 1dp (none when selected); elevated chips surface-container-low; selected secondary-container with on-secondary-container content; unselected filter label on-surface-variant; leading icon primary (baseline) or on-surface-variant (Expressive).
 **Do / Don't:**
-- Do write assist chips as verbs, filter chips as nouns.
+- Do write assist chips as verbs, filter chips as nouns; no negative filters ("Exclude images").
 - Do keep one select behavior (single or multi) per page.
-- Do add a checkmark on selected filter chips.
-- Do show chips in a set, never a single chip alone.
+- Do show chips in a set, never a single chip alone; wrap, or scroll horizontally when space is tight.
+- Do turn text typed by the user into input chips that stay editable.
 - Don't use chips for persistent/linear actions; use buttons.
-- Don't show a trailing icon in compact windows if its target is under 48dp.
+- Don't add a trailing icon without its own 48dp target.
 - Don't elevate chips placed directly on the page, or to show pressed state.
 **Accessibility:**
 - Label at least 3:1 contrast; chips need a secondary interactivity cue.
-- Offer a reflow or menu alternative to horizontal-only overflow.
-**Review checks:** 32dp tall, 8dp corner; gap 8dp; labels short; selected state distinct and not color-only.
+- Offer a reflow or menu alternative (leading Show all button) to horizontal-only overflow.
+- Arrows move between chips; Space/Enter toggles; Backspace/Delete removes an input chip.
+**Review checks:** 32dp tall; corners 8dp (baseline) or 12dp/full (Expressive), not mixed; gap 8dp; labels short; selected state distinct and not color-only.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| CHP-01 | Geometry | height 32dp, corner small 8dp, icon 18dp | C | components/chips/specs@2026-07-17 |
-| CHP-02 | Spacing | at least 8dp between chips | C | components/chips/guidelines@2026-07-17 |
-| CHP-03 | Target | 48dp minimum, no default density | F | components/chips/accessibility@2026-07-17 |
-| CHP-04 | Label | at most 20 chars; contrast at least 3:1 | F | components/chips/guidelines@2026-07-17, components/chips/accessibility@2026-07-17 |
-| CHP-05 | Selected filter | secondary-container fill, on-secondary-container label, leading check. A chip row that switches views instead of filtering is judged by CMP-01 | C | components/chips/specs@2026-07-17 |
-| CHP-06 | Select mode | one behavior per page, single or multi | C | components/chips/guidelines@2026-07-17 |
-| CHP-07 | Input chip remove | required trailing remove icon with own 48dp target; chip min width 88dp (or label 42dp) so both targets fit | C | components/chips/guidelines@2026-07-17 |
-| CHP-08 | Interactivity cue | at least one secondary cue: intro label (e.g. Select type), page context, outline role instead of outline-variant (3:1), or action label/leading icon | F | components/chips/accessibility@2026-07-17 |
-| CHP-09 | Elevation use | elevate only over images or dynamic backgrounds; never on plain page or as pressed state (use ripple) | C | components/chips/guidelines@2026-07-17 |
+| CHP-01 | Geometry | height 32dp, icon 18dp; M3: corner small 8dp / Expressive: 12dp unselected, full selected; people (avatar) chips full in both | C | components/chips/specs@2026-12-08 |
+| CHP-02 | Spacing | at least 8dp between chips | C | components/chips/guidelines@2026-12-08 |
+| CHP-03 | Target | 48dp minimum, no default density | F | components/chips/accessibility@2026-12-08 |
+| CHP-04 | Label | at most 20 chars; contrast at least 3:1 | F | components/chips/guidelines@2026-12-08, components/chips/accessibility@2026-12-08 |
+| CHP-05 | Selected filter | secondary-container fill, on-secondary-container label, plus a non-color cue: leading check, or the change to full corners in Expressive. A chip row that switches views instead of filtering is judged by CMP-01 | C | components/chips/specs@2026-12-08, components/chips/guidelines@2026-12-08 |
+| CHP-06 | Select mode | one behavior per page, single or multi | C | components/chips/guidelines@2026-12-08 |
+| CHP-07 | Trailing icon and multi-action chips | input chip: trailing remove icon required; filter chip: optional, opens a menu or removes; each action has its own 48x48dp target, so a two-action chip is at least 88dp wide | C | components/chips/guidelines@2026-12-08 |
+| CHP-08 | Interactivity cue | at least one secondary cue: intro label (e.g. Select type), page context, outline role instead of outline-variant (3:1), or action label/leading icon | F | components/chips/accessibility@2026-12-08 |
+| CHP-09 | Elevation use | elevate only over images or dynamic backgrounds; never on plain page or as pressed state (use ripple) | C | components/chips/guidelines@2026-12-08 |
+| CHP-10 | Variant choice in Expressive | filter and input chips keep their role with the new style; replace assist and suggestion chips with XS buttons (square, outlined or elevated). Baseline chips remain available: suggestion only | E | components/chips/overview@2026-12-08, components/chips/specs@2026-12-08 |
+| CHP-11 | Role and keyboard | role button, or radio button in a single-select set; the name is the visible label; Remove is labelled separately; Backspace/Delete removes the focused input chip | F | components/chips/accessibility@2026-12-08 |
 
 ## Date pickers
 **Use:** Pick a date or range; docked, modal, modal input.
@@ -294,7 +297,7 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 ## Divider
 **Use:** Thin line grouping content; full-width or inset, horizontal or vertical.
-**Dimensions & shape:** Thickness 1dp; inset 16dp leading, 0dp trailing; middle-inset 16dp both sides; 4dp from supporting text.
+**Dimensions & shape:** Thickness 1dp; inset 16dp leading, 0dp trailing; middle-inset 16dp both sides; 4dp from supporting text; 8dp top margin.
 **Color roles:** outline-variant.
 **Do / Don't:**
 - Do use only when whitespace can't group items.
@@ -306,7 +309,7 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 **Review checks:** 1dp, outline-variant; not between every row; full vs inset used consistently.
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| DIV-01 | Line spec | 1dp thick, outline-variant | C | components/divider/specs@2026-07-17 |
-| DIV-02 | Usage | group content; prefer spacing; full-width for sections, inset for nested items | C | components/divider/guidelines@2026-07-17 |
-| DIV-03 | Contrast | decorative, no contrast minimum | C | components/divider/accessibility@2026-07-17 |
-| DIV-04 | Inset margins | inset 16dp leading / 0dp trailing; middle-inset 16dp both sides; full-width 100% | C | components/divider/specs@2026-07-17 |
+| DIV-01 | Line spec | 1dp thick, outline-variant | C | components/divider/specs@2026-12-03 |
+| DIV-02 | Usage | group content; prefer spacing; full-width for sections, inset for nested items | C | components/divider/guidelines@2026-12-03 |
+| DIV-03 | Contrast | decorative, no contrast minimum | C | components/divider/accessibility@2026-12-03 |
+| DIV-04 | Inset margins | inset 16dp leading / 0dp trailing; middle-inset 16dp both sides; full-width 100% | C | components/divider/specs@2026-12-03 |

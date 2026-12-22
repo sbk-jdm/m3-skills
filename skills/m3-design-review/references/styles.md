@@ -1,6 +1,6 @@
 # Material 3 styles: typography, shape, elevation, spacing, motion, icons
 
-- Snapshot date: 2026-11-17. Base URL: https://m3.material.io/
+- Snapshot date: 2026-12-22. Base URL: https://m3.material.io/
 - `Source` paths map to `https://m3.material.io/<path>` (use the page's `source_url` when in doubt).
 - Distilled from Material Design 3 documentation (Apache 2.0 / CC BY 4.0); see NOTICE.md.
 - Units: dp as in the source. On the web, treat 1dp as 1 CSS px.
@@ -28,26 +28,26 @@ Color of text: default on-surface, alternative on-surface-variant, links primary
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| TYP-01 | Text uses the five roles (display, headline, title, body, label), each in large/medium/small | Every text element maps to one role+size; no one-off sizes outside the scale. Minimum size for content text: A11-30 | C | styles/typography/applying-type@2026-08-28 |
-| TYP-02 | Normal text contrast | >= 4.5:1 for small text | F | styles/typography/applying-type@2026-08-28 |
-| TYP-03 | Large text contrast | >= 3:1 for large text | F | styles/typography/applying-type@2026-08-28 |
-| TYP-04 | Line-height ratio for display, headline, title | About 1.2 x font size | C | styles/typography/applying-type@2026-08-28 |
-| TYP-05 | Line-height ratio for body and label | About 1.5 x font size; neither cramped nor loose | C | styles/typography/applying-type@2026-08-28 |
-| TYP-06 | Body text uses a readable typeface | A face made for reading at small sizes and in long passages; no expressive or decorative fonts for body text | C | styles/typography/applying-type@2026-08-28 |
-| TYP-07 | Titles avoid expressive fonts | Use caution with display/handwritten/script faces in title styles | C | styles/typography/applying-type@2026-08-28 |
-| TYP-08 | Expressive fonts confined to display and headline | Headline expressive fonts also need adjusted line height and letter spacing | E | styles/typography/applying-type@2026-08-28 |
-| TYP-09 | Default text color is on-surface (or on-surface-variant) | Not arbitrary grays or pure black/white on tonal surfaces | C | styles/typography/applying-type@2026-08-28 |
-| TYP-10 | Hyperlinks are underlined and colored primary (or tertiary) | Underline present; color alone is not the cue | F | styles/typography/applying-type@2026-08-28 |
-| TYP-11 | Changing type size is avoided when customizing | Adjust line height, tracking, family instead; size changes break component reflow | C | styles/typography/type-scale-tokens@2026-08-28 |
-| TYP-12 | Tabular figures for tables and changing values | Monospaced digits for clocks, tables, counters to avoid layout shift | C | styles/typography/applying-type@2026-08-28 |
-| TYP-13 | Font sizes in web code are rem-based | px / 16 = rem; respects user text scaling | C | styles/typography/type-scale-tokens@2026-08-28 |
-| TYP-14 | Emphasized styles are used selectively | For selected states, primary actions, unread items, key interactions, headlines; fits badges, primary-action buttons, extended FAB, selected list and menu items; components do not use them by default | C | styles/typography/type-scale-tokens@2026-08-28 |
-| TYP-15 | Emphasized styles pair with text that already carries weight | Swap the baseline token for the emphasized token of the same role/size | E | styles/typography/type-scale-tokens@2026-08-28 |
-| TYP-16 | Font fallback chain defined | Variable font first, then Roboto, then Noto Sans | C | styles/typography/fonts@2026-08-28 |
-| TYP-17 | Editorial treatments are not used for labels or plain information | Reserve for showcase moments; keep similar moments consistent; do not mix clashing styles in one layout | E | styles/typography/editorial-treatments@2026-08-28 |
+| TYP-01 | Text uses the five roles (display, headline, title, body, label), each in large/medium/small | Every text element maps to one role+size; no one-off sizes outside the scale. Minimum size for content text: A11-30 | C | styles/typography/applying-type@2026-11-23 |
+| TYP-02 | Normal text contrast | >= 4.5:1 for small text | F | styles/typography/applying-type@2026-11-23 |
+| TYP-03 | Large text contrast | >= 3:1 for large text | F | styles/typography/applying-type@2026-11-23 |
+| TYP-04 | Line-height ratio for display, headline, title | About 1.2 x font size | C | styles/typography/applying-type@2026-11-23 |
+| TYP-05 | Line-height ratio for body and label | About 1.5 x font size; neither cramped nor loose | C | styles/typography/applying-type@2026-11-23 |
+| TYP-06 | Body text uses a readable typeface | A face made for reading at small sizes and in long passages; no expressive or decorative fonts for body text | C | styles/typography/applying-type@2026-11-23 |
+| TYP-07 | Titles avoid expressive fonts | Use caution with display/handwritten/script faces in title styles | C | styles/typography/applying-type@2026-11-23 |
+| TYP-08 | Expressive fonts confined to display and headline | Headline expressive fonts also need adjusted line height and letter spacing | E | styles/typography/applying-type@2026-11-23 |
+| TYP-09 | Default text color is on-surface (or on-surface-variant) | Not arbitrary grays or pure black/white on tonal surfaces | C | styles/typography/applying-type@2026-11-23 |
+| TYP-10 | Hyperlinks are underlined and colored primary (or tertiary) | Underline present; color alone is not the cue | F | styles/typography/applying-type@2026-11-23 |
+| TYP-11 | Changing type size is avoided when customizing | Adjust line height, tracking, family instead; size changes break component reflow | C | styles/typography/type-scale-tokens@2026-11-23 |
+| TYP-12 | Tabular figures for tables and changing values | Monospaced digits for clocks, tables, counters to avoid layout shift | C | styles/typography/applying-type@2026-11-23 |
+| TYP-13 | Font sizes in web code are rem-based | px / 16 = rem; respects user text scaling | C | styles/typography/type-scale-tokens@2026-11-23 |
+| TYP-14 | Emphasized styles are used selectively | For selected states, primary actions, unread items, key interactions, headlines; fits badges, primary-action buttons, extended FAB, selected list and menu items; components do not use them by default | C | styles/typography/type-scale-tokens@2026-11-23 |
+| TYP-15 | Emphasized styles pair with text that already carries weight | Swap the baseline token for the emphasized token of the same role/size | E | styles/typography/type-scale-tokens@2026-11-23 |
+| TYP-16 | Font fallback chain defined | Variable font first, then Roboto, then Noto Sans | C | styles/typography/fonts@2026-11-23 |
+| TYP-17 | Editorial treatments are not used for labels or plain information | Reserve for showcase moments; keep similar moments consistent; do not mix clashing styles in one layout | E | styles/typography/editorial-treatments@2026-11-23 |
 | TYP-18 | Spacing survives text scaling | At 200% text scale the same spacing is preserved | F | styles/spacing/applying-spacing@2026-07-17 |
-| TYP-19 | Line height adapts to language height | Scripts taller than Latin (medium ~7%, large ~30%, extra large ~100% taller) get taller line heights; default to medium and switch by detected language; fixed-height components may not adapt, so check for overlapping or clipped text | C | styles/typography/type-scale-tokens@2026-08-28 |
-| TYP-20 | Variable-font axes suit the rendered size | No very light weights for small body text and no heavy weights in small labels; optical size matches type size; wide widths avoided in tight areas such as app bars | E | styles/typography/editorial-treatments@2026-08-28 |
+| TYP-19 | Line height adapts to language height | Scripts taller than Latin (medium ~7%, large ~30%, extra large ~100% taller) get taller line heights; default to medium and switch by detected language; fixed-height components may not adapt, so check for overlapping or clipped text | C | styles/typography/type-scale-tokens@2026-11-23 |
+| TYP-20 | Variable-font axes suit the rendered size | No very light weights for small body text and no heavy weights in small labels; optical size matches type size; wide widths avoided in tight areas such as app bars | E | styles/typography/editorial-treatments@2026-11-23 |
 
 ## Shape
 
@@ -98,16 +98,16 @@ Resting state uses levels 0 to 3; levels 4 and 5 are for interaction states (hov
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| ELV-01 | Few elevation levels in a UI | Stick to a small set; shadow levels used sparingly | C | styles/elevation/overview@2026-07-17 |
-| ELV-02 | Default resting elevation is kept | Do not raise components above their level in the table (e.g. no shadows on level-0 buttons/cards at rest) | C | styles/elevation/overview@2026-07-17 |
-| ELV-03 | Resting levels only 0 to 3 | Levels 4 and 5 appear only on hover, focus, drag | C | styles/elevation/applying-elevation@2026-07-17 |
-| ELV-04 | Interaction raises elevation by one level, consistently | All buttons +1 on hover; similar elements behave alike | C | styles/elevation/overview@2026-07-17 |
-| ELV-05 | Separation is tonal by default | Overlapping containment areas use different surface/surface-container roles, not shadow on everything | C | styles/elevation/applying-elevation@2026-07-17 |
-| ELV-06 | Shadows only to protect or encourage interaction | Use on busy/patterned backgrounds or for lift on focus, selection, swipe | C | styles/elevation/applying-elevation@2026-07-17 |
-| ELV-07 | Larger distance = larger, softer shadow | Small sharp shadow means close; big diffuse means far | C | styles/elevation/applying-elevation@2026-07-17 |
-| ELV-08 | Interactive surface edges have sufficient contrast | Floating elements stay distinguishable from the surface beneath (meets accessible contrast) | F | styles/elevation/applying-elevation@2026-07-17 |
-| ELV-09 | Modals and expanded nav use a scrim | Scrim color role at 32% opacity | C | styles/elevation/applying-elevation@2026-07-17 |
-| ELV-10 | Elevation-tint overlays are not used | Surface tint is deprecated; use elevation level tokens and surface container roles | C | styles/elevation/tokens@2026-07-17 |
+| ELV-01 | Few elevation levels in a UI | Stick to a small set; shadow levels used sparingly | C | styles/elevation/overview@2026-12-01 |
+| ELV-02 | Default resting elevation is kept | Do not raise components above their level in the table (e.g. no shadows on level-0 buttons/cards at rest) | C | styles/elevation/overview@2026-12-01 |
+| ELV-03 | Resting levels only 0 to 3 | Levels 4 and 5 appear only on hover, focus, drag | C | styles/elevation/applying-elevation@2026-12-01 |
+| ELV-04 | Interaction raises elevation by one level, consistently | All buttons +1 on hover; similar elements behave alike | C | styles/elevation/overview@2026-12-01 |
+| ELV-05 | Separation is tonal by default | Overlapping containment areas use different surface/surface-container roles, not shadow on everything | C | styles/elevation/applying-elevation@2026-12-01 |
+| ELV-06 | Shadows only to protect or encourage interaction | Use on busy/patterned backgrounds or for lift on focus, selection, swipe | C | styles/elevation/applying-elevation@2026-12-01 |
+| ELV-07 | Larger distance = larger, softer shadow | Small sharp shadow means close; big diffuse means far | C | styles/elevation/applying-elevation@2026-12-01 |
+| ELV-08 | Interactive surface edges have sufficient contrast | Floating elements stay distinguishable from the surface beneath (meets accessible contrast) | F | styles/elevation/applying-elevation@2026-12-01 |
+| ELV-09 | Modals and expanded nav use a scrim | Scrim color role at 32% opacity | C | styles/elevation/applying-elevation@2026-12-01 |
+| ELV-10 | Elevation-tint overlays are not used | Surface tint is deprecated; use elevation level tokens and surface container roles | C | styles/elevation/tokens@2026-12-01 |
 
 ## Spacing
 
@@ -155,11 +155,11 @@ Transition patterns (legacy easing/duration): Container transform (card to detai
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| MOT-01 | Animations use easing, not linear or instant | Every transition has an easing curve from the token sets | C | styles/motion/easing-and-duration/applying-easing-and-duration@2026-07-17 |
-| MOT-02 | Easing matches movement | Enter: emphasized/standard decelerate; exit permanently: accelerate; exit temporarily (stays just off screen, retrievable, e.g. drawer): emphasized; on-screen to on-screen: emphasized/standard | C | styles/motion/easing-and-duration/applying-easing-and-duration@2026-07-17 |
-| MOT-03 | Durations come from tokens | 50 to 1000ms steps listed above; typical pairs in the table | C | styles/motion/easing-and-duration/tokens-specs@2026-07-17 |
-| MOT-04 | Exit shorter than enter | Exit ~200ms; enter ~250 to 400ms | C | styles/motion/easing-and-duration/applying-easing-and-duration@2026-07-17 |
-| MOT-05 | Duration scales with distance/area | Small utility changes short; large traversals long; extra-long only for ambient motion | C | styles/motion/easing-and-duration/applying-easing-and-duration@2026-07-17 |
+| MOT-01 | Animations use easing, not linear or instant | Every transition has an easing curve from the token sets | C | styles/motion/easing-and-duration/applying-easing-duration@2026-12-09 |
+| MOT-02 | Easing matches movement | Enter: emphasized/standard decelerate; exit permanently: accelerate; exit temporarily (stays just off screen, retrievable, e.g. drawer): emphasized; on-screen to on-screen: emphasized/standard | C | styles/motion/easing-and-duration/applying-easing-duration@2026-12-09 |
+| MOT-03 | Durations come from tokens | 50 to 1000ms steps listed above; typical pairs in the table | C | styles/motion/easing-and-duration/tokens-specs@2026-12-09 |
+| MOT-04 | Exit shorter than enter | Exit ~200ms; enter ~250 to 400ms | C | styles/motion/easing-and-duration/applying-easing-duration@2026-12-09 |
+| MOT-05 | Duration scales with distance/area | Small utility changes short; large traversals long; extra-long only for ambient motion | C | styles/motion/easing-and-duration/applying-easing-duration@2026-12-09 |
 | MOT-06 | Reduced-motion setting honored | Subtle fades replace slides/scales; parallax and shape morph disabled (repeated in the floor as A11-15) | F | styles/motion/transitions/applying-transitions@2026-07-17 |
 | MOT-07 | Effects (color, opacity) do not overshoot | Spatial properties may overshoot; effects springs/curves must not | E | styles/motion/overview/how-it-works@2026-07-17 |
 | MOT-08 | One motion scheme per product | Expressive for hero/key moments, standard for utility; mixing is deliberate per element | E | styles/motion/overview/how-it-works@2026-07-17 |

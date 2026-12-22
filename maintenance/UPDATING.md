@@ -12,9 +12,13 @@ protocol are shared: the canonical copies live in `skills/m3-design-review/refer
 
 ## Freshness
 
-- Current references snapshot: 2026-11-17 (mirror: `sbk-jdm/m3-mirror`, workflow `fetch-cited`). It becomes six months old on 2027-05-17; from then on the skill warns in
+- Current references snapshot: 2026-12-22, site version 2026-12-17 (mirror: `sbk-jdm/m3-mirror`, workflow `fetch-cited`). It becomes six months old on 2027-06-22; from then on the skill warns in
   every report and recommends refreshing before implementing tier C changes.
-- To refresh, run the mirror's `tools/sync.js` (for example in the md3-reference-hub mirror: `npm install`, then
+- To refresh with that mirror, run its `fetch-cited` workflow (it also runs on the 1st of each month): it downloads
+  every page of the site, not only the cited ones. `python3 tools/to-text.py` there turns the pages into text; diff that
+  text and the token tables against the snapshot of the previous refresh, because `lastmod` also moves on wording edits.
+  Pages covering watches, XR and content style are downloaded but not distilled.
+- Alternatively, run the mirror's `tools/sync.js` (for example in the md3-reference-hub mirror: `npm install`, then
   `node tools/sync.js`, which needs Node 22 or later; `node tools/validate.js` checks the result) on a machine with
   network access. The review environment usually has no network.
 - Then follow steps 2 to 5 below, and re-verify the `@lastmod` part of every rule row whose cited page changed. Do not

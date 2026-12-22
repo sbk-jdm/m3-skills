@@ -1,12 +1,12 @@
 # Layout, interaction, accessibility and writing rules
 
-Snapshot date: 2026-11-17. Base URL: https://m3.material.io/
+Snapshot date: 2026-12-22. Base URL: https://m3.material.io/
 The `Source` column holds `path@lastmod`; `path` maps to `https://m3.material.io/<path>` (use the page's `source_url` when in doubt).
 Units: dp as in the source; on the web 1dp is treated as 1 CSS px.
 Distilled from Material Design 3 documentation (Apache 2.0 / CC BY 4.0); see NOTICE.md.
 
 Tiers: F = floor (accessibility/usability minimum, never negotiable), C = core M3 (deviation needs an explicit decision), E = Expressive-only, optional or platform-specific.
-ID prefixes: LAY- layout, INT- interaction, A11- accessibility structure/semantics, WRT- writing and text, CMP- cross-component.
+ID prefixes: LAY- layout, INT- interaction, A11- accessibility structure/semantics, WRT- writing and text, CMP- cross-component, DSK- desktop.
 
 ## Accessibility floor
 
@@ -27,47 +27,47 @@ Where a row cites WCAG 2.2 or the WAI-ARIA Authoring Practices (APG), M3 does no
 | A11-10 | Keyboard operability | Primary and secondary journeys are completable with Tab, arrows, Enter and Escape alone | F | foundations/designing/flow@2026-07-17 |
 | A11-11 | Dialog focus | Opening a dialog, modal pane or modal sheet moves focus into it; closing returns focus to the trigger (see LAY-27). Menus and popups: A11-34; view or page changes: A11-33 | F | foundations/designing/flow@2026-07-17 |
 | A11-12 | Semantics | Use native controls and semantic HTML; interactive elements carry a role; headings do not skip levels | F | foundations/designing/overview@2026-07-17 |
-| A11-13 | Density never shrinks targets | Default density keeps targets at 48 x 48 CSS px; denser modes are opt-in only (see LAY-28) | F | foundations/layout/grids-spacing/density@2026-07-17 |
+| A11-13 | Density never shrinks targets | Default density keeps targets at 48 x 48 CSS px; denser modes are opt-in only (see LAY-28) | F | foundations/layout/grids-spacing/density@2026-12-14 |
 | A11-14 | Single-key shortcuts | Any keyboard shortcut defaults to two or more keys; single-key shortcuts must be remappable or focus-scoped (see INT-31) | F | foundations/designing/flow@2026-07-17 |
 | A11-15 | Motion reduction | With the reduced-motion setting on (`prefers-reduced-motion` on the web), subtle fades replace sliding and scaling; parallax and shape morph are disabled (repeats MOT-06) | F | styles/motion/transitions/applying-transitions@2026-07-17 |
 | A11-29 | Color is never the only cue in data and status | Each chart series, segment, legend entry and status state is also told apart by a non-color cue (direct label, value, pattern, marker shape, icon or text). Parts needed to read the chart meet 3:1 against adjacent colors (COL-06). Charts carry a text summary or alt text (data type plus reason for the chart). See A11-04, INT-01 | F | WCAG 2.2 SC 1.4.1, WCAG 2.2 SC 1.4.11, foundations/content-design/alt-text@2026-07-17 |
 | A11-30 | Minimum text size | Content text (body, values, captions, chart and axis labels) renders at 12 CSS px or more at default zoom; adapters may raise the threshold, not lower it. Text that M3 maps to the label-small token (badges, list overlines, trailing supporting text) is judged by TYP-01 instead. Heuristic: WCAG 2.2 sets no minimum size, and 12 px is the smallest common readable default for content text | F | heuristic |
-| A11-31 | Accessible name contains the visible label | A control with visible text has an accessible name that contains that text (best starting with it), so voice users can say what they see; an aria-label with different words fails. M3 states the label of chips and segmented buttons is their visible text. Icon-only controls: A11-23 | F | WCAG 2.2 SC 2.5.3, components/chips/accessibility@2026-07-17, components/segmented-buttons/accessibility@2026-09-16 |
-| A11-32 | Arrow keys in composite widgets | An element with a composite role (tablist, radiogroup, menu, menubar, listbox, toolbar, grid) moves focus between its items with the arrow keys (radios move and select), and Tab leaves the group; a roving tabindex or aria-activedescendant is the recommended web technique. M3 now sets Tab into the group and arrows between items for segmented buttons too. Where M3 sets Tab per item (navigation bar), Tab per item is not a violation, but arrows must still work if a composite role is claimed. Otherwise do not claim the role: use buttons with aria-pressed, or links with aria-current (see INT-29) | F | components/radio-button/accessibility@2026-07-17, components/tabs/accessibility@2026-07-17, components/chips/accessibility@2026-07-17, components/menus/accessibility@2026-07-28, components/segmented-buttons/accessibility@2026-09-16, WAI-ARIA APG Developing a Keyboard Interface (roving tabindex) |
+| A11-31 | Accessible name contains the visible label | A control with visible text has an accessible name that contains that text (best starting with it), so voice users can say what they see; an aria-label with different words fails. M3 states the label of chips and segmented buttons is their visible text. Icon-only controls: A11-23 | F | WCAG 2.2 SC 2.5.3, components/chips/accessibility@2026-12-08, components/segmented-buttons/accessibility@2026-09-16 |
+| A11-32 | Arrow keys in composite widgets | An element with a composite role (tablist, radiogroup, menu, menubar, listbox, toolbar, grid) moves focus between its items with the arrow keys (radios move and select), and Tab leaves the group; a roving tabindex or aria-activedescendant is the recommended web technique. M3 now sets Tab into the group and arrows between items for segmented buttons too. Where M3 sets Tab per item (navigation bar), Tab per item is not a violation, but arrows must still work if a composite role is claimed. Otherwise do not claim the role: use buttons with aria-pressed, or links with aria-current (see INT-29) | F | components/radio-button/accessibility@2026-08-04, components/tabs/accessibility@2026-12-02, components/chips/accessibility@2026-12-08, components/menus/accessibility@2026-11-23, components/segmented-buttons/accessibility@2026-09-16, WAI-ARIA APG Developing a Keyboard Interface (roving tabindex) |
 | A11-33 | Focus after a view or page change | When the main view is replaced (route, navigation destination, full-screen sheet or detail view), focus goes to the new view's title, heading or first control if the activating control is gone; it may stay on the control if it remains on screen (tab, navigation item). Focus never falls to the document body or a removed element; back or close returns focus to the control that opened the view (see INT-30) | F | foundations/designing/flow@2026-07-17, WCAG 2.2 SC 2.4.3 |
-| A11-34 | Menus, popups and modal surfaces manage focus | On open, focus moves inside (first item for menus, MNU-06); arrows move between menu items; Escape, outside tap and back close; Tab never moves focus behind a modal surface or into a closed popup. Escape or cancel returns focus to the trigger; after choosing an item, focus goes to the trigger or to the result of the action (M3 leaves this to the app), never to the body. Content behind a modal dialog, sheet or pane is inert (LAY-27) | F | components/menus/accessibility@2026-07-28, foundations/designing/flow@2026-07-17, foundations/layout/scaffold/panes@2026-07-17, WAI-ARIA APG Menu Button pattern, WAI-ARIA APG Dialog (Modal) pattern |
+| A11-34 | Menus, popups and modal surfaces manage focus | On open, focus moves inside (first item for menus, MNU-06); arrows move between menu items; Escape, outside tap and back close; Tab never moves focus behind a modal surface or into a closed popup. Escape or cancel returns focus to the trigger; after choosing an item, focus goes to the trigger or to the result of the action (M3 leaves this to the app), never to the body. Content behind a modal dialog, sheet or pane is inert (LAY-27) | F | components/menus/accessibility@2026-11-23, foundations/designing/flow@2026-07-17, foundations/layout/scaffold/panes@2026-07-17, WAI-ARIA APG Menu Button pattern, WAI-ARIA APG Dialog (Modal) pattern |
 | A11-35 | Headings present | Each screen and major region marks its visible section titles as headings (or labelled landmarks), so screen-reader users can jump between blocks; a title styled like a heading but exposed as plain text fails. Hierarchy: A11-22 | F | foundations/designing/structure@2026-07-17, WCAG 2.2 SC 1.3.1 |
 
 ## Layout: breakpoints and window size classes
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| LAY-01 | Use exactly five breakpoints (formerly window size classes) | Compact < 600dp; Medium 600-839dp; Expanded 840-1199dp; Large 1200-1599dp; Extra-large 1600dp and up | C | foundations/layout/breakpoints/overview@2026-07-17 |
-| LAY-02 | Design for breakpoints, not for named devices | Window width changes with multi-window, unfolding and orientation; layout must respond to the live width | C | foundations/layout/breakpoints/overview@2026-07-17 |
+| LAY-01 | Use exactly five breakpoints (formerly window size classes) | Compact < 600dp; Medium 600-839dp; Expanded 840-1199dp; Large 1200-1599dp; Extra-large 1600dp and up | C | foundations/layout/breakpoints/overview@2026-12-15 |
+| LAY-02 | Design for breakpoints, not for named devices | Window width changes with multi-window, unfolding and orientation; layout must respond to the live width | C | foundations/layout/breakpoints/overview@2026-12-15 |
 | LAY-03 | Recommended pane count per breakpoint | Compact 1; Medium 1 (2 allowed for low-density content); Expanded 2 (1 allowed); Large 2 (1 allowed); Extra-large 2 (1 or 3 allowed) | C | foundations/layout/scaffold/panes@2026-07-17 |
-| LAY-04 | Never more than three panes | Third pane only at extra-large, as a standard side sheet | C | foundations/layout/breakpoints/large-extra-large@2026-07-17 |
-| LAY-05 | Medium two-pane only for low-density content | Not for high information density (for example a settings list with quick switches is fine, dense data is not) | C | foundations/layout/breakpoints/overview@2026-07-17 |
-| LAY-06 | Single pane reserved for immersive or dense content at Expanded and up | Video, games, calls, creative tools; otherwise use two panes | C | foundations/layout/breakpoints/expanded@2026-07-17 |
-| LAY-07 | Line length across all breakpoints | Adjust margins and type so body text stays 40-60 characters per line | C | foundations/layout/breakpoints/overview@2026-07-17 |
-| LAY-08 | Navigation component by breakpoint | Compact: navigation bar or modal expanded rail; Medium: navigation rail (single pane) or navigation bar (two panes), modal expanded rail also allowed; Expanded/Large/Extra-large: navigation rail, collapsed or expanded (expanded rail modal or standard) | C | foundations/layout/breakpoints/overview@2026-07-17, foundations/layout/breakpoints/medium@2026-07-17 |
-| LAY-09 | Expanded navigation rail suits Extra-large | Collapse it when space is needed or on deep pages | C | foundations/layout/breakpoints/large-extra-large@2026-07-17 |
-| LAY-10 | Supplemental selection and dialogs by breakpoint | Compact: bottom sheet, simple or full-screen dialog; Medium and up: menu and simple dialog | C | foundations/layout/breakpoints/overview@2026-07-17 |
-| LAY-11 | Only swap functionally equivalent components | Navigation bar to rail is fine; button to chip or button to menu is not | C | foundations/layout/breakpoints/overview@2026-07-17 |
-| LAY-12 | Layout transitions dynamically | Compact/Medium/Expanded layouts must reflow on rotate, unfold, split-screen and free-form resize without a reload | C | foundations/layout/breakpoints/compact@2026-07-17 |
-| LAY-13 | Reachability | Keep essential actions out of the top 25% of large handheld screens and away from the bottom edge; compact navigation sits near the bottom | C | foundations/layout/breakpoints/medium@2026-07-17 |
-| LAY-14 | Height breakpoints are optional | Compact/medium/expanded height classes exist on Android; rarely needed because content scrolls vertically | E | foundations/layout/breakpoints/overview@2026-07-17 |
-| LAY-15 | Large and extra-large are optional on some products | Use only when platform and users call for desktop layouts | E | foundations/layout/breakpoints/large-extra-large@2026-07-17 |
+| LAY-04 | Never more than three panes | Third pane only at extra-large, as a standard side sheet | C | foundations/layout/breakpoints/large-extra-large@2026-12-15 |
+| LAY-05 | Medium two-pane only for low-density content | Not for high information density (for example a settings list with quick switches is fine, dense data is not) | C | foundations/layout/breakpoints/overview@2026-12-15 |
+| LAY-06 | Single pane reserved for immersive or dense content at Expanded and up | Video, games, calls, creative tools; otherwise use two panes | C | foundations/layout/breakpoints/expanded@2026-12-15 |
+| LAY-07 | Line length across all breakpoints | Adjust margins and type so body text stays 40-60 characters per line | C | foundations/layout/breakpoints/overview@2026-12-15 |
+| LAY-08 | Navigation component by breakpoint | Compact: navigation bar or modal expanded rail; Medium: navigation rail (single pane) or navigation bar (two panes), modal expanded rail also allowed; Expanded/Large/Extra-large: navigation rail, collapsed or expanded (expanded rail modal or standard) | C | foundations/layout/breakpoints/overview@2026-12-15, foundations/layout/breakpoints/medium@2026-12-15 |
+| LAY-09 | Expanded navigation rail suits Extra-large | Consider it expanded by default there, for readable labels; collapse it when space is needed or on deep pages | C | foundations/layout/breakpoints/large-extra-large@2026-12-15, foundations/desktop/components@2026-11-16 |
+| LAY-10 | Supplemental selection and dialogs by breakpoint | Compact: bottom sheet, simple or full-screen dialog; Medium and up: menu and simple dialog | C | foundations/layout/breakpoints/overview@2026-12-15 |
+| LAY-11 | Only swap functionally equivalent components | Navigation bar to rail is fine; button to chip or button to menu is not | C | foundations/layout/breakpoints/overview@2026-12-15 |
+| LAY-12 | Layout transitions dynamically | Compact/Medium/Expanded layouts must reflow on rotate, unfold, split-screen and free-form resize without a reload | C | foundations/layout/breakpoints/compact@2026-12-15 |
+| LAY-13 | Reachability | Keep essential actions out of the top 25% of large handheld screens and away from the bottom edge; compact navigation sits near the bottom | C | foundations/layout/breakpoints/medium@2026-12-15 |
+| LAY-14 | Height breakpoints are optional | Compact/medium/expanded height classes exist on Android; rarely needed because content scrolls vertically | E | foundations/layout/breakpoints/overview@2026-12-15 |
+| LAY-15 | Large and extra-large are optional on some products | Use only when platform and users call for desktop layouts | E | foundations/layout/breakpoints/large-extra-large@2026-12-15 |
 
 ## Layout: margins, spacers, panes
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| LAY-16 | Window margins | Compact 16dp each side; Medium, Expanded, Large and Extra-large 24dp each side | C | foundations/layout/breakpoints/compact@2026-07-17 |
-| LAY-17 | Spacer between panes | 24dp at Medium, Expanded, Large and Extra-large | C | foundations/layout/breakpoints/medium@2026-07-17 |
-| LAY-18 | Medium two-pane widths | Each pane 50% of window width by default; no custom widths; drag handle may expand a pane to 100% | C | foundations/layout/breakpoints/medium@2026-07-17 |
-| LAY-19 | Fixed pane width | Expanded 360dp by default; Large and Extra-large 412dp by default | C | foundations/layout/breakpoints/expanded@2026-07-17 |
-| LAY-20 | Side sheet as third pane | Maximum default width 400dp; fixed panes there stay 412dp | C | foundations/layout/breakpoints/large-extra-large@2026-07-17 |
-| LAY-59 | Navigation rail on secondary destinations; in-pane secondary navigation | At Medium and Expanded the rail may hide on secondary destinations if a back button still reaches the primary destination; at Expanded and up, sorting, filtering or secondary navigation uses tabs or other components inside the pane | C | foundations/layout/breakpoints/medium@2026-07-17, foundations/layout/breakpoints/expanded@2026-07-17, foundations/layout/breakpoints/large-extra-large@2026-07-17 |
+| LAY-16 | Window margins | Compact 16dp each side; Medium, Expanded, Large and Extra-large 24dp each side | C | foundations/layout/breakpoints/compact@2026-12-15 |
+| LAY-17 | Spacer between panes | 24dp at Medium, Expanded, Large and Extra-large | C | foundations/layout/breakpoints/medium@2026-12-15 |
+| LAY-18 | Medium two-pane widths | Each pane 50% of window width by default; no custom widths; drag handle may expand a pane to 100% | C | foundations/layout/breakpoints/medium@2026-12-15 |
+| LAY-19 | Fixed pane width | Expanded 360dp by default; Large and Extra-large 412dp by default | C | foundations/layout/breakpoints/expanded@2026-12-15 |
+| LAY-20 | Side sheet as third pane | Maximum default width 400dp; fixed panes there stay 412dp | C | foundations/layout/breakpoints/large-extra-large@2026-12-15 |
+| LAY-59 | Navigation rail on secondary destinations; in-pane secondary navigation | At Medium and Expanded the rail may hide on secondary destinations if a back button still reaches the primary destination; at Expanded and up, sorting, filtering or secondary navigation uses tabs or other components inside the pane | C | foundations/layout/breakpoints/medium@2026-12-15, foundations/layout/breakpoints/expanded@2026-12-15, foundations/layout/breakpoints/large-extra-large@2026-12-15 |
 | LAY-21 | Every layout has at least one flexible pane | Panes are fixed or flexible; all content sits inside a pane | C | foundations/layout/scaffold/panes@2026-07-17 |
 | LAY-22 | Split-pane layout | Spacer visually centered; with a rail or drawer only one pane shrinks, the other stays 50% of window; with a navigation bar or no nav both are 50% | C | foundations/layout/scaffold/panes@2026-07-17 |
 | LAY-23 | Resizing snap widths | Recommended custom snap widths: 360dp, 412dp, and centered split | C | foundations/layout/scaffold/panes@2026-07-17 |
@@ -81,19 +81,19 @@ Where a row cites WCAG 2.2 or the WAI-ARIA Authoring Practices (APG), M3 does no
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| LAY-28 | Default target size | At least 48 x 48 CSS px by default; do not apply component density scaling by default if it drops below this | F | foundations/layout/grids-spacing/density@2026-07-17 |
-| LAY-29 | Dense layouts are opt-in | Density must not change automatically across breakpoints or orientation; the control to revert density must itself use 48 x 48 targets | C | foundations/layout/grids-spacing/density@2026-07-17 |
-| LAY-30 | Visual element may be smaller than target | Icon can be smaller visually if the interactive area keeps 48 x 48dp | F | foundations/layout/grids-spacing/density@2026-07-17 |
-| LAY-31 | Component density scale | 0 is default, then -1, -2, -3; each step usually trims top/bottom padding or height by 4dp; content stays centered; text size does not change | C | foundations/layout/grids-spacing/density@2026-07-17 |
+| LAY-28 | Default target size | At least 48 x 48 CSS px by default; do not apply component density scaling by default if it drops below this | F | foundations/layout/grids-spacing/density@2026-12-14 |
+| LAY-29 | Dense layouts are opt-in | Density must not change automatically across breakpoints or orientation; the control to revert density must itself use 48 x 48 targets | C | foundations/layout/grids-spacing/density@2026-12-14 |
+| LAY-30 | Visual element may be smaller than target | Icon can be smaller visually if the interactive area keeps 48 x 48dp | F | foundations/layout/grids-spacing/density@2026-12-14 |
+| LAY-31 | Component density scale | 0 is default, then -1, -2, -3; each step usually trims top/bottom padding or height by 4dp; content stays centered; text size does not change | C | foundations/layout/grids-spacing/density@2026-12-14 |
 | LAY-32 | State layer vs target | State layer is 40dp while the interactive target is 48dp | C | foundations/interaction/states/state-layers@2026-07-17 |
-| LAY-33 | Spacing groups content | Related items sit close (proximity); explicit grouping uses outlines/dividers/shadows, implicit grouping uses space; buttons sit near the content they affect | C | foundations/layout/grids-spacing/spacing@2026-07-17 |
-| LAY-34 | Consistent rhythm and alignment | Similar elements share spacing and size; leading thumbnails, avatars and icons are aligned | C | foundations/layout/grids-spacing/spacing@2026-07-17 |
-| LAY-35 | Scaffold order | Place bars and rails nearest the screen edges first, then panes in the main region | C | foundations/layout/grids-spacing/grids@2026-07-17 |
+| LAY-33 | Spacing groups content | Related items sit close (proximity); explicit grouping uses outlines/dividers/shadows, implicit grouping uses space; buttons sit near the content they affect | C | foundations/layout/grids-spacing/spacing@2026-12-14 |
+| LAY-34 | Consistent rhythm and alignment | Similar elements share spacing and size; leading thumbnails, avatars and icons are aligned | C | foundations/layout/grids-spacing/spacing@2026-12-14 |
+| LAY-35 | Scaffold order | Place bars and rails nearest the screen edges first, then panes in the main region | C | foundations/layout/grids-spacing/grids@2026-12-14 |
 | LAY-36 | App bar content | Top app bar carries a title and 1-2 essential actions (for example search or back) | C | foundations/layout/scaffold/bars@2026-07-17 |
 | LAY-37 | Navigation bar destinations | 3-5 primary views, at compact or medium breakpoints | C | foundations/layout/scaffold/bars@2026-07-17 |
 | LAY-38 | Safety region | No primary content under system UI (status bar, gesture bar) | C | foundations/layout/scaffold/bars@2026-07-17 |
 | LAY-39 | Rail regions | Compact: top/bottom rail regions hold toolbars, chat inputs, FABs. Larger: leading rail holds navigation rail; trailing rail holds supporting controls for pane content | C | foundations/layout/scaffold/rails@2026-07-17 |
-| LAY-61 | Where not to add density | Do not densify components for focused tasks (for example picking from a menu) or components that alert (snackbars, dialogs) | C | foundations/layout/grids-spacing/density@2026-07-17 |
+| LAY-61 | Where not to add density | Do not densify components for focused tasks (for example picking from a menu) or components that alert (snackbars, dialogs) | C | foundations/layout/grids-spacing/density@2026-12-14 |
 
 ## Layout: canonical layouts and adaptation
 
@@ -150,21 +150,39 @@ Where a row cites WCAG 2.2 or the WAI-ARIA Authoring Practices (APG), M3 does no
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| INT-17 | Selection indicator | Shown by a check mark, a checkbox, a surface color change, or a combination; never a change that is invisible | C | foundations/interaction/selection@2026-07-17 |
-| INT-18 | Single active indicator for navigation | Navigation bar, drawer, rail and tabs show one active indicator; exactly one item selected at a time | C | foundations/interaction/selection@2026-07-17 |
-| INT-19 | Touch selection mode | Enter by long press, two-finger touch or a shortcut (for example tapping an avatar); then tap to add items; exit by deselecting all or tapping a toolbar action | C | foundations/interaction/selection@2026-07-17 |
-| INT-20 | Desktop selection | Checkboxes always visible when selection is primary; when secondary, show a checkbox on hover for one item, and for all items once one is selected | C | foundations/interaction/selection@2026-07-17 |
-| INT-21 | Long-press drag select | Do not use long-press-and-drag multi-select where it already means pick up and move | C | foundations/interaction/selection@2026-07-17 |
+| INT-17 | Selection indicator | Shown by a check mark, a checkbox, a surface color change, or a combination; never a change that is invisible | C | foundations/interaction/selection@2026-11-30 |
+| INT-18 | Single active indicator for navigation | Navigation bar, rail (collapsed or expanded), drawer and tabs show one active indicator; exactly one item selected at a time | C | foundations/interaction/selection@2026-11-30 |
+| INT-19 | Touch selection mode | Enter by long press, two-finger touch or a shortcut (for example tapping an avatar); then tap to add items; exit by deselecting all or tapping a toolbar action | C | foundations/interaction/selection@2026-11-30 |
+| INT-20 | Desktop selection | Checkboxes always visible when selection is primary; when secondary, show a checkbox on hover for one item, and for all items once one is selected | C | foundations/interaction/selection@2026-11-30 |
+| INT-21 | Long-press drag select | Do not use long-press-and-drag multi-select where it already means pick up and move | C | foundations/interaction/selection@2026-11-30 |
 | INT-22 | Gestures respond in real time | Tap, double tap (zoom), long press (extra actions), scroll/pan, swipe (switch peer views or complete actions), drag, pick up and move (reorder), pinch | C | foundations/interaction/gestures@2026-07-17 |
 | INT-23 | Predictive back (Android) | Supported by bottom sheet, navigation bar, navigation rail, search bar, side sheet; user can abort mid-swipe | E | foundations/interaction/gestures@2026-07-17 |
-| INT-24 | Mouse and pointer behavior | Show a cursor; primary click gives the same feedback as touch (ripple); secondary click opens a context menu; hover changes state and may show tooltips | C | foundations/interaction/inputs@2026-07-17 |
-| INT-25 | Cursor shapes | Pointer by default; hand on links; resize arrows on resizable edges; I-beam over text | C | foundations/interaction/inputs@2026-07-17 |
-| INT-26 | Text selection with pointer | Single-color highlight, no touch handles when using mouse or stylus; touch always shows touch controls | C | foundations/interaction/inputs@2026-07-17 |
-| INT-27 | Scrolling with pointer | Wheel and two-finger trackpad scroll vertically and horizontally; dragging in text selects rather than scrolls | C | foundations/interaction/inputs@2026-07-17 |
-| INT-28 | Keyboard conventions | Enter activates/sends; Space plays or pauses media; Escape dismisses, removes focus or clears selection; physical keyboard hides the virtual one | C | foundations/interaction/inputs@2026-07-17 |
-| INT-29 | Tab focus order | Logical order, left to right and top to bottom; Shift+Tab reverses; arrows move inside components | F | foundations/interaction/inputs@2026-07-17, foundations/designing/flow@2026-07-17 |
+| INT-24 | Mouse and pointer behavior | Show a cursor; primary click gives the same feedback as touch (ripple); secondary click opens a context menu; hover changes state and may show tooltips | C | foundations/interaction/inputs@2026-12-01 |
+| INT-25 | Cursor shapes | Pointer by default; hand on links; resize arrows on resizable edges; I-beam over text | C | foundations/interaction/inputs@2026-12-01 |
+| INT-26 | Text selection with pointer | Single-color highlight, no touch handles when using mouse or stylus; touch always shows touch controls | C | foundations/interaction/inputs@2026-12-01 |
+| INT-27 | Scrolling with pointer | Wheel and two-finger trackpad scroll vertically and horizontally; dragging in text selects rather than scrolls | C | foundations/interaction/inputs@2026-12-01 |
+| INT-28 | Keyboard conventions | Enter activates/sends; Space plays or pauses media; Escape dismisses, removes focus or clears selection; physical keyboard hides the virtual one | C | foundations/interaction/inputs@2026-12-01 |
+| INT-29 | Tab focus order | Logical order, left to right and top to bottom; Shift+Tab reverses; arrows move inside components | F | foundations/interaction/inputs@2026-12-01, foundations/designing/flow@2026-07-17 |
 | INT-30 | Initial focus defined | Define initial focus per screen and per multi-control component (dialog, complex card) | C | foundations/designing/flow@2026-07-17 |
 | INT-31 | Keyboard shortcuts | Default to two or more keys; document all custom shortcuts; single-key shortcuts need remap, focus-scoped activation, or off switch (in that preference order) | F | foundations/designing/flow@2026-07-17 |
+
+## Desktop
+
+Apply when the scope includes desktop-class windows or mouse, trackpad and physical keyboard use. The source guidance
+is written for Android apps in desktop windows; on the web, browser defaults may already cover DSK-07 and DSK-08.
+
+| ID | Rule | Value / criterion | Tier | Source |
+| --- | --- | --- | --- | --- |
+| DSK-01 | Not a stretched phone UI | Use multi-pane or multi-column layouts from Medium up; if a single pane stays, cap its content width and center it | C | foundations/desktop/layout@2026-11-16 |
+| DSK-02 | Components keep their size | Buttons and text fields keep default widths and padding; they do not stretch to fill the pane | C | foundations/desktop/components@2026-11-16 |
+| DSK-03 | Replace bottom sheets | Press-and-hold or overflow sheets become context menus; tools and settings become a side sheet without scrim; decisions become dialogs. A bottom sheet kept on desktop is detached from the bottom edge | C | foundations/desktop/components@2026-11-16 |
+| DSK-04 | Single-pointer alternatives | Every drag, pinch or swipe action also works with single clicks: a button or menu for drag and drop, + and - buttons for zoom, buttons for carousels and refresh | F | foundations/desktop/interaction@2026-11-16, foundations/desktop/components@2026-11-16 |
+| DSK-05 | Hover is never the only path | Actions revealed on hover are also reachable another way; context menus open by secondary click, long press or an overflow icon button | F | foundations/desktop/interaction@2026-11-16 |
+| DSK-06 | Drag and drop feedback | Pointer drag starts at once (no long press); dragged item is translucent and elevated; valid targets show a border or insertion point; invalid ones a prohibited cursor, and a failed drop returns or dissolves | C | foundations/desktop/interaction@2026-11-16 |
+| DSK-07 | Multiple selection | Ctrl/Cmd + click adds, Shift + click selects a range, click and drag a group, Ctrl/Cmd + A all | C | foundations/desktop/interaction@2026-11-16 |
+| DSK-08 | Zoom, pan and refresh shortcuts | Zoom-first content (maps) zooms on scroll and pans by dragging; pan-first content (canvas) scrolls to pan and zooms with Ctrl/Cmd + scroll; Ctrl/Cmd + R refreshes | C | foundations/desktop/interaction@2026-11-16 |
+| DSK-09 | Motion by distance | Small elements over short distances move faster; large elements over long distances slow down or simplify | C | foundations/desktop/overview@2026-11-16 |
+| DSK-10 | Carousel controls | Previous and next buttons, where not built in (only hero has them), appear on hover or focus; keep a Show all button nearby | C | foundations/desktop/components@2026-11-16 |
 
 ## Accessibility: structure, targets, labels
 
@@ -188,7 +206,7 @@ Where a row cites WCAG 2.2 or the WAI-ARIA Authoring Practices (APG), M3 does no
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| CMP-01 | Classify a control by its function, not its look | Decide what the control does, then apply that component's rules and report once under them. A single-select chip row that switches views or sorts (2-5 options) works as a segmented button (connected button group in Expressive): selection cue SEG-05 and outline contrast SEG-04 apply, while chip geometry (CHP-01..CHP-03) still applies to shape and size. A chip row that filters a collection stays a filter chip set (M3 offers single-select filter chips as an alternative to segmented buttons), so CHP-05 and COL-23 apply. A row that swaps content panels is tabs (TAB-*, A11-32) | C | components/chips/guidelines@2026-07-17, components/segmented-buttons/guidelines@2026-09-16 |
+| CMP-01 | Classify a control by its function, not its look | Decide what the control does, then apply that component's rules and report once under them. A single-select chip row that switches views or sorts (2-5 options) works as a segmented button (connected button group in Expressive): selection cue SEG-05 and outline contrast SEG-04 apply, while chip geometry (CHP-01..CHP-03) still applies to shape and size. A chip row that filters a collection stays a filter chip set (M3 offers single-select filter chips as an alternative to segmented buttons), so CHP-05 and COL-23 apply. A row that swaps content panels is tabs (TAB-*, A11-32) | C | components/chips/guidelines@2026-12-08, components/segmented-buttons/guidelines@2026-09-16 |
 
 ## Writing and text
 

@@ -1,7 +1,7 @@
 # Color scheme: roles, tone mapping, brand palettes
 
 How `scripts/m3tokens.py` builds and checks an M3 color scheme, and how to use it with a brand palette.
-Source paths map to `https://m3.material.io/<path>`; `@date` is the page's lastmod in the 2026-11-17 snapshot.
+Source paths map to `https://m3.material.io/<path>`; `@date` is the page's lastmod in the 2026-12-22 snapshot.
 
 ## Roles and what each one is for
 
@@ -56,9 +56,9 @@ Containers are fills, not text colors (styles/color/roles@2026-07-27).
 
 Source: material-color-utilities defaults; the docs show this mapping only as an image. Verified against the docs
 text where possible: primary40 for primary and primary100 for on-primary
-(styles/color/system/how-the-system-works@2026-07-23); light surface tone 98 (changed from 99) and neutral chroma 6
-(changed from 4) (styles/color/system/overview@2026-07-23); tonal palettes run 0 to 100 in steps of 10 plus 95, 98
-and 99 (how-the-system-works@2026-07-23).
+(styles/color/system/how-the-system-works@2026-09-25); light surface tone 98 (changed from 99) and neutral chroma 6
+(changed from 4) (styles/color/system/overview@2026-09-25); tonal palettes run 0 to 100 in steps of 10 plus 95, 98
+and 99 (how-the-system-works@2026-09-25).
 
 | Role (X = primary, secondary, tertiary, error) | Palette | Light | Dark |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ truncated to two decimals. Large text (3:1) is not separated: the check applies 
 
 ## Using a brand palette instead of a seed
 
-When the brand gives exact colors (a static custom-brand scheme, styles/color/static/custom-brand@2026-02-11):
+When the brand gives exact colors (a static custom-brand scheme, styles/color/static/custom-brand@2026-12-03):
 
 1. Write the role hex values by hand into the same JSON shape, one object per theme. Missing roles are allowed and
    listed; role keys may be kebab-case (`on-primary`), camelCase (`onPrimary`), snake_case or prefixed
