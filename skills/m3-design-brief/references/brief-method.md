@@ -45,14 +45,16 @@ roles, type role, target). Do not choose by look.
 | A main action with alternatives | Split button | SPB-01..SPB-06 |
 | Switch view or sort, 2-5 options, single select | Segmented button (connected button group in Expressive) | SEG-01, SEG-05, CMP-01, BGR-04 |
 | Filter a collection | Filter chips | CHP-05, CHP-06, CHP-04 |
+| Contextual or suggested action | Extra-small button in Expressive; assist or suggestion chip in baseline | CHP-10, BTN-01 |
 | Swap content panels | Tabs | TAB-01..TAB-06, A11-32 |
 | Binary setting that applies immediately | Switch with a visible label | SWT-05, SWT-06 |
 | One of up to 5 options | Radio buttons | RAD-04 |
 | Several options, or a parent with children | Checkboxes | CHK-04, LST-05 |
 | One of many options, or actions on an item | Menu | MNU-01..MNU-06, A11-34 |
-| Enter text | Text field, one variant per region | TXF-03, TXF-05, TXF-06 |
+| Enter text | Text field, one variant per form; filled by default | TXF-03, TXF-05..TXF-10 |
 | Pick a date or time | Date picker, time picker (typed entry always available) | DTP-05, TMP-03 |
 | Pick a value in a range | Slider | SLD-02, SLD-03, SLD-06 |
+| Pick a number from a short list (weight, temperature, quantity) | Scroll field with a text-entry toggle (Expressive), or text field | SCF-01..SCF-08 |
 | A homogeneous collection | List | LST-01..LST-07 |
 | Heterogeneous items, each a unit | Cards (actionable card holds no buttons) | CRD-01, CRD-06 |
 | Browse a few visual items | Carousel with a show-all path | CAR-01 |
@@ -81,6 +83,7 @@ For each window class in scope, specify a row from the layout rules; values come
 | Reflow on resize, rotate and unfold without reload | LAY-12 |
 | Reachability of essential actions; safe areas | LAY-13, LAY-38 |
 | Text fields not full width on large screens | TXF-06 |
+| Desktop: capped content, bottom sheet replacements, pointer and keyboard paths | DSK-01..DSK-10 |
 | RTL, if the product ships right-to-left languages | LAY-50..LAY-56 |
 
 Describe each layout as an ordered list of regions (app bar, navigation, panes, bottom elements); a text wireframe is

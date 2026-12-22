@@ -1,10 +1,34 @@
-# Material 3 components, part 3 (search to tooltips)
+# Material 3 components, part 3 (scroll fields to tooltips)
 
-Snapshot date: 2026-11-17. Base URL: https://m3.material.io/
+Snapshot date: 2026-12-22. Base URL: https://m3.material.io/
 A source `path` maps to `https://m3.material.io/<path>` (use the page's `source_url` when in doubt).
 Distilled from Material Design 3 documentation (Apache 2.0 / CC BY 4.0); see NOTICE.md.
 On the web, 1dp is treated as 1 CSS px. Tiers: F = floor, C = core M3, E = Expressive-only/optional/platform-specific.
 Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 28dp (full = pill).
+
+## Scroll fields
+**Use:** New Expressive component. Pick a value, usually a number or a unit of measurement, by scrolling a short list; several fields can be combined. For clock time use a time picker; for precise or five-digit values use a text field.
+**Dimensions & shape:** Corner large 16dp (never less when customized); height 200dp by default, 120dp minimum (tokens); minimum width by digits: 1-2 digits 100dp, 3 digits 144dp (token table says 120dp), 4 digits 186dp; 16dp between items. Hugs content by default; may fill the container in larger windows. The centered item is larger: emphasized display-large against display-medium.
+**Color roles:** container surface-container-lowest; active value on-surface; inactive values `outline`; in text-input mode the outline (2dp), value and caret are primary; focus indicator secondary.
+**Do / Don't:**
+- Do keep part of the inactive values visible (cropped) to show that the list scrolls.
+- Do label each field when fields hold different values.
+- Do place inline first, then a non-modal dialog; modal only when the UI is too cluttered.
+- Don't use long consecutive lists; add intervals.
+**Accessibility:**
+- Always pair with text entry (keyboard toggle next to the field, or a separate text field); inactive values keep 48dp-tall targets.
+**Review checks:** text-entry alternative present; radius at least 16dp; labels on side-by-side fields; inactive values visible.
+
+| ID | Rule | Value / criterion | Tier | Source |
+| --- | --- | --- | --- | --- |
+| SCF-01 | Container | surface-container-lowest; corner 16dp or more; minimum height 120dp; minimum width 100 / 144 / 186dp for 1-2 / 3 / 4 digits (page values; the 3-digit token is 120dp) | E | components/scroll-fields/specs@2026-11-17, components/scroll-fields/guidelines@2026-11-17 |
+| SCF-02 | Active value | snaps to the vertical center, larger and darker than the inactive values | E | components/scroll-fields/guidelines@2026-11-17 |
+| SCF-03 | Text entry alternative | a keyboard toggle next to the field or a separate text field lets people type the value | F | components/scroll-fields/accessibility@2026-11-17 |
+| SCF-04 | Targets | inactive values at least 48dp tall (may extend past the container) | F | components/scroll-fields/accessibility@2026-11-17 |
+| SCF-05 | Keyboard | Tab focuses the field, Space/Enter activates it, Up/Down change the value | F | components/scroll-fields/accessibility@2026-11-17 |
+| SCF-06 | When to use | short lists, up to four digits, intervals for long ranges; clock time uses a time picker | E | components/scroll-fields/guidelines@2026-11-17 |
+| SCF-07 | Labels and errors | fields with different values are labelled; an error shows below the fields and marks the wrong value | E | components/scroll-fields/guidelines@2026-11-17 |
+| SCF-08 | Placement | inline preferred, then non-modal dialog, modal dialog rarely | E | components/scroll-fields/guidelines@2026-11-17 |
 
 ## Search
 **Use:** Keyword entry with live suggestions/results (bar and view).
@@ -21,14 +45,14 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| SRC-01 | Search bar height and shape | 56dp, corner full | C | components/search/specs@2026-07-27 |
-| SRC-02 | Container color role | surface-container-high, more than one step from page surface-container | C | components/search/guidelines@2026-07-27 |
-| SRC-03 | Trailing icons | one or two; avatar plus at most one icon button | C | components/search/guidelines@2026-07-27 |
-| SRC-04 | Focused layout by window | compact: full-screen; medium/expanded: docked with scrim | C | components/search/guidelines@2026-07-27 |
-| SRC-05 | Margins | unfocused 24dp, focused 12dp (contained style) | E | components/search/guidelines@2026-07-27 |
-| SRC-06 | Announce results to assistive tech; hint text is the label | required | F | components/search/accessibility@2026-07-27 |
-| SRC-07 | Bar and docked view size | bar width 360-720dp; docked view height 240dp to 2/3 of screen | C | components/search/specs@2026-07-27 |
-| SRC-08 | Focused search shows a searching status cue | search icon or Results-type label | F | components/search/guidelines@2026-07-27 |
+| SRC-01 | Search bar height and shape | 56dp, corner full | C | components/search/specs@2026-12-14 |
+| SRC-02 | Container color role | surface-container-high, more than one step from page surface-container | C | components/search/guidelines@2026-12-14 |
+| SRC-03 | Trailing icons | one or two; avatar plus at most one icon button | C | components/search/guidelines@2026-12-14 |
+| SRC-04 | Focused layout by window | compact: full-screen; medium/expanded: docked with scrim | C | components/search/guidelines@2026-12-14 |
+| SRC-05 | Margins | unfocused 24dp, focused 12dp (contained style) | E | components/search/guidelines@2026-12-14 |
+| SRC-06 | Announce results to assistive tech; hint text is the label | required | F | components/search/accessibility@2026-12-14 |
+| SRC-07 | Bar and docked view size | bar width 360-720dp; docked view height 240dp to 2/3 of screen | C | components/search/specs@2026-12-14 |
+| SRC-08 | Focused search shows a searching status cue | search icon or Results-type label | F | components/search/guidelines@2026-12-14 |
 
 ## Segmented buttons (no longer recommended in Expressive; use connected button group)
 **Use:** Choose among 2-5 short options (single-select) or filter with several on at once (multi-select).
@@ -111,14 +135,14 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| SNB-01 | Height and corners | 48dp one line, two lines 68dp per token table (page prose says 64dp; accept 64-68); corner 4dp (extra-small) | C | components/snackbar/specs@2026-07-28 |
-| SNB-02 | Colors | inverse-surface container, inverse-on-surface text, inverse-primary action | C | components/snackbar/specs@2026-07-28 |
-| SNB-03 | One snackbar at a time; at most one action | required | C | components/snackbar/guidelines@2026-07-28 |
-| SNB-04 | Auto-dismiss window | 4-10 s only without action; with action stays until acted on | F | components/snackbar/accessibility@2026-07-28 |
-| SNB-05 | Focus and announcement | polite live region; do not move or trap focus | F | components/snackbar/accessibility@2026-07-28 |
-| SNB-06 | Web auto-dismiss needs inline feedback | message also shown near trigger | F | components/snackbar/guidelines@2026-07-28 |
-| SNB-07 | Web: keyboard path to actionable snackbars | documented shortcut moves focus to it; focus returns to trigger or next logical element | F | components/snackbar/accessibility@2026-07-28 |
-| SNB-08 | Placement | bottom, above FABs; not in front of navigation; never fully covers the focused element | C | components/snackbar/guidelines@2026-07-28 |
+| SNB-01 | Height and corners | 48dp one line, two lines 68dp per token table (page prose says 64dp; accept 64-68); corner 4dp (extra-small) | C | components/snackbar/specs@2026-11-23 |
+| SNB-02 | Colors | inverse-surface container, inverse-on-surface text, inverse-primary action | C | components/snackbar/specs@2026-11-23 |
+| SNB-03 | One snackbar at a time; at most one action | required | C | components/snackbar/guidelines@2026-11-23 |
+| SNB-04 | Auto-dismiss window | 4-10 s only without action; with action stays until acted on | F | components/snackbar/accessibility@2026-11-23 |
+| SNB-05 | Focus and announcement | polite live region; do not move or trap focus | F | components/snackbar/accessibility@2026-11-23 |
+| SNB-06 | Web auto-dismiss needs inline feedback | message also shown near trigger | F | components/snackbar/guidelines@2026-11-23 |
+| SNB-07 | Web: keyboard path to actionable snackbars | documented shortcut moves focus to it; focus returns to trigger or next logical element | F | components/snackbar/accessibility@2026-11-23 |
+| SNB-08 | Placement | bottom, above FABs; not in front of navigation; never fully covers the focused element | C | components/snackbar/guidelines@2026-11-23 |
 
 ## Split button
 **Use:** One main action plus a trailing menu of related actions (Expressive component).
@@ -167,7 +191,7 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 ## Tabs
 **Use:** Switch between peer content groups (not sequential steps); primary under an app bar, secondary nested.
-**Dimensions & shape:** Container 48dp (label only) or 64dp (icon and label), square corners, full window width, 1dp bottom divider. Icon 24dp, 8dp icon-to-text inline gap, 4dp text-to-badge. Active indicator: primary 3dp tall (top corners 3dp), secondary 2dp, min length 24dp. First scrollable tab offset 52dp from the leading edge. Badge up to four characters (6dp overlap on a stacked icon). Primary indicator inset 2dp per side.
+**Dimensions & shape:** Container 48dp (label only) or 64dp (icon and label), including the 1dp divider, square corners, full window width, 1dp bottom divider. Icon 24dp, 8dp icon-to-text inline gap, 4dp text-to-badge. Active indicator: primary 3dp tall (top corners 3dp), secondary 2dp, min length 24dp. First scrollable tab offset 52dp from the leading edge. Badge up to four characters (6dp overlap on a stacked icon). Primary indicator inset 2dp per side.
 **Color roles:** container surface; active label/icon primary (primary tabs) or on-surface (secondary); inactive on-surface-variant; indicator primary; divider outline-variant.
 **Do / Don't:**
 - Do use icons on all tabs or none.
@@ -180,36 +204,44 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| TAB-01 | Container height | 48dp label-only; 64dp icon plus label | C | components/tabs/specs@2026-07-17 |
-| TAB-02 | Active indicator | primary 3dp, secondary 2dp, color primary, min length 24dp | C | components/tabs/specs@2026-07-17 |
-| TAB-03 | Active/inactive colors | active primary (secondary tabs on-surface); inactive on-surface-variant | C | components/tabs/specs@2026-07-17 |
-| TAB-04 | Fixed tab count | at most four; use scrollable beyond | C | components/tabs/guidelines@2026-07-17 |
-| TAB-05 | Scrollable tabs: first tab offset 52dp; badge max four characters | required | C | components/tabs/guidelines@2026-07-17 |
-| TAB-06 | Icons on all tabs or none; icon-only needs accessible name | required | F | components/tabs/guidelines@2026-07-17 |
-| TAB-07 | No infinite looping of scrollable tabs; no density by default | keeps 48x48 targets, avoids trapping screen reader users | F | components/tabs/accessibility@2026-07-17 |
+| TAB-01 | Container height | 48dp label-only; 64dp icon plus label (tokens; the measurement table lists 47 and 63dp without the 1dp divider) | C | components/tabs/specs@2026-12-02 |
+| TAB-02 | Active indicator | primary 3dp, secondary 2dp, color primary, min length 24dp | C | components/tabs/specs@2026-12-02 |
+| TAB-03 | Active/inactive colors | active primary (secondary tabs on-surface); inactive on-surface-variant | C | components/tabs/specs@2026-12-02 |
+| TAB-04 | Fixed tab count | at most four; use scrollable beyond | C | components/tabs/guidelines@2026-12-02 |
+| TAB-05 | Scrollable tabs: first tab offset 52dp; badge max four characters | required | C | components/tabs/guidelines@2026-12-02 |
+| TAB-06 | Icons on all tabs or none; icon-only needs accessible name | required | F | components/tabs/guidelines@2026-12-02 |
+| TAB-07 | No infinite looping of scrollable tabs; no density by default | keeps 48x48 targets, avoids trapping screen reader users | F | components/tabs/accessibility@2026-12-02 |
 
 ## Text fields
-**Use:** Free-text entry; filled or outlined, same function.
-**Dimensions & shape:** Container height 56dp (target 56dp). Padding 16dp sides (12dp with icons), 8dp top/bottom, 16dp icon-to-text, 4dp above supporting text, 16dp supporting text to counter; outlined populated label 4dp side padding. Images 24dp tall. Filled: rounded top, square bottom corners, bottom indicator 1dp (2dp focused). Outlined: rounded corners, outline 1dp (3dp focused).
-**Color roles:** filled container surface-container-highest; outline `outline`; label, icons and supporting text on-surface-variant; input on-surface; focused label, indicator/outline and caret primary; error: label, stroke, supporting text, trailing icon all `error`.
+**Use:** Free-text entry; filled or outlined, same function. Expressive style (rounded, no active indicator) recommended for new designs; baseline still available. Filled by default; outlined when the fill has low contrast with the page.
+**Dimensions & shape:** Container at least 56dp tall. Images 24dp tall. Baseline: 16dp sides (12dp with icons), 8dp top/bottom, 16dp icon-to-text, 4dp above supporting text; filled has 4dp top corners, square bottom and an indicator of 1dp (2dp focused); outlined has 4dp corners and a 1dp outline (3dp focused). Expressive: 16dp sides and gaps, 8dp top/bottom, 2dp above supporting text; corners 16dp in the measurement table, medium 12dp in the token table (accept either, one per product); no active indicator; focus is a 3dp ring inside the edge; both variants float the label inside the container.
+**Color roles:** Baseline: filled container surface-container-highest; outline `outline`; label, icons and supporting text on-surface-variant; input on-surface; focused label, stroke and caret primary; error: label, stroke, supporting text, trailing icon all `error`. Expressive: filled container surface-container; label stays on-surface-variant when focused; focus ring and caret primary; error adds an error-container fill.
 **Do / Don't:**
 - Do show a visible one-line label and an error icon with error text.
-- Do mark required fields with an asterisk explained once.
-- Don't mix filled and outlined in one form.
-- Don't use placeholder-only fields.
+- Do say which fields are required or optional.
+- Do replace supporting text with error text, so the layout does not move.
+- Do use supporting text to mark a read-only field.
+- Don't mix filled and outlined in one form or page.
+- Don't use placeholder-only fields, or long multi-line errors.
 **Accessibility:**
-- Edge contrast 3:1; label is the name (asterisk included when required); errors use alert role; icon buttons labeled by function; no density by default.
-**Review checks:** height 56; label always visible; error not color-only; one variant per form; focus state distinct.
+- Label is the name; errors use alert role; supporting text is the field's description; icon buttons are labelled by function; status icons by status ("Error").
+**Review checks:** height 56; label always visible; error not color-only; one variant per form; focus state distinct; 20dp between fields.
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| TXF-01 | Container height and padding | 56dp; 16dp sides (12dp with icons); 8dp top/bottom | C | components/text-fields/specs@2026-09-08 |
-| TXF-02 | Stroke widths | filled indicator 1dp, focus 2dp; outlined 1dp, focus 3dp | C | components/text-fields/specs@2026-09-08 |
-| TXF-03 | Error state | error role on label, stroke, supporting text, icon plus error icon | C | components/text-fields/specs@2026-09-08 |
-| TXF-04 | Container/outline contrast with background | at least 3:1 | F | components/text-fields/accessibility@2026-09-08 |
-| TXF-05 | Every field labeled (or an adjacent label at its leading edge); label visible, one line, not truncated | required | F | components/text-fields/guidelines@2026-09-08 |
-| TXF-06 | One variant per region; fields not full-width on large screens | required | C | components/text-fields/guidelines@2026-09-08 |
-| TXF-07 | Required fields | asterisk after the label, explained in supporting text or a form note; accessibility label includes the asterisk | F | components/text-fields/accessibility@2026-09-08 |
+| TXF-01 | Container height and padding | at least 56dp; 8dp top/bottom; M3: 16dp sides (12dp with icons) / Expressive: 16dp sides | C | components/text-fields/specs@2026-12-09 |
+| TXF-02 | Stroke widths | M3: filled indicator 1dp, focus 2dp; outlined 1dp, focus 3dp / Expressive: no active indicator, outline 1dp, focus ring 3dp | C | components/text-fields/specs@2026-12-09 |
+| TXF-03 | Error state | error role on label, stroke, supporting text and trailing icon, plus an error icon; Expressive also fills with error-container | C | components/text-fields/specs@2026-12-09, components/text-fields/guidelines@2026-12-09 |
+| TXF-04 | Field boundary contrast with background | at least 3:1 where the fill or outline is what shows the field (COL-22). The Expressive outline token is `outline-variant`, although the page's color list names `outline`: use `outline`. The text field page no longer states this minimum | F | styles/color/roles@2026-07-27, WCAG 2.2 SC 1.4.11 |
+| TXF-05 | Every field labelled; label visible, one line, not truncated | required; a separate adjacent label is acceptable if it is tied to the field in code (WCAG) | F | components/text-fields/guidelines@2026-12-09, WCAG 2.2 SC 3.3.2 |
+| TXF-06 | One variant per form; width | never mix filled and outlined in a form or page; full width only in compact windows, limited by margins, columns or panes above | C | components/text-fields/guidelines@2026-12-09 |
+| TXF-07 | Required fields | identified by a form note, "Required" or "Optional" supporting text, or an asterisk that is explained; an asterisk in the label is also in the accessibility label | F | components/text-fields/guidelines@2026-12-09, components/text-fields/accessibility@2026-12-09 |
+| TXF-08 | Content contrast | label and input text at least 4.5:1 with container and background; icons at least 3:1 | F | components/text-fields/accessibility@2026-12-09 |
+| TXF-09 | Error and supporting text | error text replaces supporting text, says how to fix the entry and has the alert role; supporting text is exposed as the field's description (aria-describedby on web) | F | components/text-fields/guidelines@2026-12-09, components/text-fields/accessibility@2026-12-09 |
+| TXF-10 | Space between standard fields | at least 20dp, so error or supporting text fits without moving content | C | components/text-fields/guidelines@2026-12-09 |
+| TXF-11 | Connected fields | optional custom grouping of up to three related fields with reduced gaps and inner corners; one-line error below the affected field, which separates until fixed | E | components/text-fields/guidelines@2026-12-09 |
+| TXF-12 | Variant | Expressive filled or outlined recommended for new designs; baseline is supported, not a defect | E | components/text-fields/specs@2026-12-09 |
+| TXF-13 | Long answers on web | use a fixed-height text area instead of a field that grows | C | components/text-fields/guidelines@2026-12-09 |
 
 ## Time pickers
 **Use:** Hour and minute entry; Expressive variants scroll, input (inline or modal) and dial (modal only); baseline input/dial no longer recommended; prefer inline.
@@ -226,14 +258,14 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| TMP-01 | Container | baseline surface-container-high (Expressive modal surface-container), 28dp corners, modal over scrim | C | components/time-pickers/specs@2026-11-17 |
-| TMP-02 | Dial and field sizes (baseline dial picker) | dial 256dp; fields 96x80dp; period 52x80 (vertical) or 216x38 (horizontal) | C | components/time-pickers/specs@2026-11-17 |
-| TMP-03 | Manual input available from dial and scroll pickers via keyboard icon (or a nearby toggle) | required | F | components/time-pickers/accessibility@2026-11-17 |
-| TMP-04 | Touch targets | dial items, AM/PM and input toggle at least 48x48dp; scroll field values at least 48dp tall | F | components/time-pickers/accessibility@2026-11-17 |
-| TMP-05 | Selected colors | baseline: field primary-container, period tertiary-container, handle primary; Expressive period selected primary-container | C | components/time-pickers/specs@2026-11-17 |
-| TMP-06 | Dial never scrolls or is cut off; swap orientation, or to scroll/input picker, when height is short | required | C | components/time-pickers/guidelines@2026-11-17 |
-| TMP-07 | Variant choice | Expressive scroll, input or dial; baseline input/dial not recommended; prefer inline (scroll/input); dial only in a modal over a scrim | E | components/time-pickers/guidelines@2026-11-17 |
-| TMP-08 | Use only when any minute can be chosen | preset times or intervals: button group, menu or combo box | C | components/time-pickers/guidelines@2026-11-17 |
+| TMP-01 | Container | baseline surface-container-high (Expressive modal surface-container), 28dp corners, modal over scrim | C | components/time-pickers/specs@2026-11-23 |
+| TMP-02 | Dial and field sizes (baseline dial picker) | dial 256dp; fields 96x80dp; period 52x80 (vertical) or 216x38 (horizontal) | C | components/time-pickers/specs@2026-11-23 |
+| TMP-03 | Manual input available from dial and scroll pickers via keyboard icon (or a nearby toggle) | required | F | components/time-pickers/accessibility@2026-11-23 |
+| TMP-04 | Touch targets | dial items, AM/PM and input toggle at least 48x48dp; scroll field values at least 48dp tall | F | components/time-pickers/accessibility@2026-11-23 |
+| TMP-05 | Selected colors | baseline: field primary-container, period tertiary-container, handle primary; Expressive period selected primary-container | C | components/time-pickers/specs@2026-11-23 |
+| TMP-06 | Dial never scrolls or is cut off; swap orientation, or to scroll/input picker, when height is short | required | C | components/time-pickers/guidelines@2026-11-23 |
+| TMP-07 | Variant choice | Expressive scroll, input or dial; baseline input/dial not recommended; prefer inline (scroll/input); dial only in a modal over a scrim | E | components/time-pickers/guidelines@2026-11-23 |
+| TMP-08 | Use only when any minute can be chosen | preset times or intervals: button group, menu or combo box | C | components/time-pickers/guidelines@2026-11-23 |
 
 ## Toolbars
 **Use:** Frequent page actions; docked (global, bottom) or floating (contextual); Expressive, replaces bottom app bar.
@@ -261,7 +293,7 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 ## Tooltips
 **Use:** Plain labels icon-only elements; rich explains with optional subhead, link, up to two text buttons.
-**Dimensions & shape:** Plain: 24dp height, 8dp padding, extra-small (4dp) corners. Rich: medium (12dp) corners, padding 16dp sides, 12dp top, 8dp bottom. Plain sits 4dp above a bounded target (8dp for text baselines; below in app bars); rich defaults to bottom right, shifts in 8dp steps to stay on screen, never covers the parent.
+**Dimensions & shape:** Plain: 24dp minimum height, 8dp padding, extra-small (4dp) corners. Rich: medium (12dp) corners, padding 16dp sides, 12dp top, 8dp bottom. Plain sits 4dp above a bounded target (8dp for text baselines; below in app bars); rich defaults to bottom right, shifts in 8dp steps to stay on screen, never covers the parent.
 **Color roles:** plain container inverse-surface, text inverse-on-surface; rich container surface-container, subhead and text on-surface-variant, action labels primary.
 **Do / Don't:**
 - Do use plain tooltips on icon-only buttons.
@@ -274,10 +306,10 @@ Corner tokens: extra-small 4dp, small 8dp, medium 12dp, large 16dp, extra-large 
 
 | ID | Rule | Value / criterion | Tier | Source |
 | --- | --- | --- | --- | --- |
-| TIP-01 | Plain tooltip colors and shape | inverse-surface, inverse-on-surface, 4dp corners | C | components/tooltips/specs@2026-07-17 |
-| TIP-02 | Rich tooltip shape and padding | 12dp corners, 16dp sides, 12 top, 8 bottom | C | components/tooltips/specs@2026-07-17 |
-| TIP-03 | Offset from target | 4dp (bounded) or 8dp (text) | C | components/tooltips/guidelines@2026-07-17 |
-| TIP-04 | Appear on keyboard focus as well as hover | required | F | components/tooltips/accessibility@2026-07-17 |
-| TIP-05 | Do not trap focus or hide required info | required | F | components/tooltips/accessibility@2026-07-17 |
-| TIP-06 | One tooltip at a time; hide 1.5 s after leaving; rich max two buttons | required | C | components/tooltips/guidelines@2026-07-17 |
-| TIP-07 | Persistent rich tooltips | open on click/tap or page load only; not on icon buttons; close when another element is used | C | components/tooltips/guidelines@2026-07-17 |
+| TIP-01 | Plain tooltip colors and shape | inverse-surface, inverse-on-surface, 4dp corners | C | components/tooltips/specs@2026-12-03 |
+| TIP-02 | Rich tooltip shape and padding | 12dp corners, 16dp sides, 12 top, 8 bottom | C | components/tooltips/specs@2026-12-03 |
+| TIP-03 | Offset from target | 4dp (bounded) or 8dp (text) | C | components/tooltips/guidelines@2026-12-03 |
+| TIP-04 | Appear on keyboard focus as well as hover | required | F | components/tooltips/accessibility@2026-12-03 |
+| TIP-05 | Do not trap focus or hide required info | required | F | components/tooltips/accessibility@2026-12-03 |
+| TIP-06 | One tooltip at a time; hide 1.5 s after leaving; rich max two buttons | required | C | components/tooltips/guidelines@2026-12-03 |
+| TIP-07 | Persistent rich tooltips | open on click/tap or page load only; not on icon buttons; close when another element is used | C | components/tooltips/guidelines@2026-12-03 |

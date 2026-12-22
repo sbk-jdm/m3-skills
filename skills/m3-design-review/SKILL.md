@@ -144,7 +144,7 @@ Progressive disclosure: never load all reference files. Pick by what is on scree
 | Typography, corners, elevation, spacing, motion, icons | `references/styles.md` |
 | App bars, badges, bottom sheets, button groups, buttons, cards, carousel, checkbox, chips, date pickers, dialogs, divider | `references/components-1.md` |
 | Extended FAB, FAB menu, FAB, icon buttons, lists, loading indicator, menus, navigation bar / drawer / rail, progress indicators, radio button | `references/components-2.md` |
-| Search, segmented buttons, side sheets, sliders, snackbar, split button, switch, tabs, text fields, time pickers, toolbars, tooltips | `references/components-3.md` |
+| Scroll fields, search, segmented buttons, side sheets, sliders, snackbar, split button, switch, tabs, text fields, time pickers, toolbars, tooltips | `references/components-3.md` |
 | Expressive features, spring motion, shape morph, or the user asks about Expressive | `references/expressive.md` |
 | Writing the report | `references/report-template.md` |
 | Recording decisions, conventions, change list | `references/adapter-protocol.md` |

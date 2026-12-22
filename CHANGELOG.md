@@ -4,6 +4,54 @@ All notable changes to the skills in this repository are documented here. The fo
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and each skill uses [Semantic Versioning](https://semver.org/)
 on its own. Entries up to 0.2.0 concern m3-design-review only (the repository then held one skill).
 
+## 2026-12-22: m3-design-review 0.5.0 and m3-design-brief 0.3.0
+
+References snapshot refreshed: 2026-12-22, site version 2026-12-17 (previous: 2026-11-17). Page text and component
+token tables were compared with the previous snapshot; rules were updated where the content changed, and source dates
+moved to the current lastmod of each page. Rule IDs are stable; new rows are added at the end of an ID range.
+
+### m3-design-review 0.5.0
+
+#### Added
+
+- Scroll fields, a new M3 Expressive component: SCF-01 to SCF-08.
+- Desktop guidance (new M3 section): DSK-01 to DSK-10, covering content width, bottom sheet replacements,
+  single-pointer alternatives, hover, drag and drop, multiple selection, zoom and refresh, motion, carousels.
+- Chips CHP-10 (assist and suggestion chips become extra-small buttons in Expressive) and CHP-11 (roles, keyboard).
+- Text fields TXF-08 to TXF-13: content contrast, error and supporting text, 20dp spacing, connected fields, variant
+  choice, text areas on web.
+- Lists LST-12 and LST-13 (trailing icons show status, trailing actions are icon buttons, two or three at most) and
+  menus MNU-10 (combo box).
+
+#### Changed
+
+- Chips and text fields carry baseline and Expressive values (corners, padding, colors, focus).
+- Bottom sheet drag handle padding 16dp (was 22dp); plain tooltip 24dp is a minimum height.
+- TXF-06: one text field variant per form or page (was per region). TXF-07: required fields may also be marked with a
+  note or with supporting text, not only an asterisk.
+- TXF-04 (3:1 field boundary) stays a floor rule, now sourced from the M3 color roles page and WCAG 2.2, because the
+  text field page no longer states it and the Expressive outline token is `outline-variant`.
+- CHP-07: the 42dp label alternative was removed from the source; two-action chips are at least 88dp wide.
+- Platform availability: Compose Material 3 1.5.0 makes most Expressive APIs stable; Android Views and Material Web are
+  in maintenance mode; Flutter has no Expressive components.
+- Rows listed as known gaps in 0.4.0 (EXP-01/02, EXP-12..15, EXP-33/34) are now verified.
+
+#### Known gaps
+
+- The source contradicts itself in several places and the rules give both values, for example: Expressive text field corners (16dp in the
+  measurements, 12dp in the tokens), minimum width of a 3-digit scroll field (144dp and 120dp), and icon-side padding of
+  Expressive chips (4dp and 8dp).
+- Guidance for watches, XR and content style is not covered.
+
+### m3-design-brief 0.3.0
+
+#### Changed
+
+- Shared references synced with m3-design-review 0.5.0.
+- `brief-method.md`: component choices for scroll fields and contextual actions; desktop row in the layout table.
+- `platform-mapping.md`: `ScrollField`, stable Expressive APIs in Compose Material 3 1.5.0, library maintenance status.
+- `m3tokens.py`: version number only.
+
 ## 2026-11-17: m3-design-review 0.4.0 and m3-design-brief 0.2.0
 
 References snapshot refreshed: 2026-11-17 (previous: 2026-05-21). Every rule was re-checked against the live

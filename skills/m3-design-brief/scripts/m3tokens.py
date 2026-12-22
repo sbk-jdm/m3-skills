@@ -21,7 +21,7 @@ import math
 import re
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 # ---------------------------------------------------------------------------
 # Color science: sRGB <-> XYZ (D65) <-> CIELAB <-> LCh(ab)
@@ -714,7 +714,7 @@ def export_type_css():
         "/*",
         " * Material 3 baseline type scale (15 styles) as CSS custom properties, m3tokens.py %s." % VERSION,
         " * Values: baseline M3 type scale shipped by the Material 3 libraries. The docs",
-        " * (styles/typography/type-scale-tokens@2026-08-28) name the tokens md.sys.typescale.<role>-<size>.",
+        " * (styles/typography/type-scale-tokens@2026-11-23) name the tokens md.sys.typescale.<role>-<size>.",
         " * {font, size, line-height, tracking, weight} but show the numeric table only as an image.",
         " * Sizes in sp = CSS px; size and line height emitted in rem (px / 16); tracking in em (tracking / size).",
         " * Font: display and headline use the brand typeface, the rest the plain typeface",

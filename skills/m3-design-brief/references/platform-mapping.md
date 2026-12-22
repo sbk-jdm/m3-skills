@@ -9,7 +9,7 @@ Library API names below are the current Jetpack Compose Material 3 (androidx.com
 
 - Color roles: generated per project (`scheme`, `check`, `export`); see color-scheme.md.
 - Type scale: baseline M3 type scale shipped by the Material 3 libraries. The docs
-  (styles/typography/type-scale-tokens@2026-08-28) name the tokens but give the numbers only as an image.
+  (styles/typography/type-scale-tokens@2026-11-23) name the tokens but give the numbers only as an image.
 - Shape scale: styles.md SHP-01 (styles/shape/corner-radius-scale@2026-07-17). Token form
   `md.sys.shape.corner.<step>`, as used in the component spec tables.
 
@@ -107,10 +107,13 @@ extra-large-increased 32, extra-extra-large 48 (dp), full = fully rounded. The t
 | Badge | `Badge` inside `BadgedBox` | `Badge` |
 | Tooltip (plain / rich) | `PlainTooltip` / `RichTooltip` inside `TooltipBox` | `Tooltip` (no built-in rich tooltip with actions) |
 | Search | `SearchBar`, `DockedSearchBar` | `SearchBar`, `SearchAnchor` |
+| Scroll field (Expressive) | `ScrollField` | None: build from `ListWheelScrollView` plus a text entry toggle |
 | Date / time picker | `DatePicker`, `DatePickerDialog` / `TimePicker` | `showDatePicker` / `showTimePicker` |
 | Carousel | `HorizontalMultiBrowseCarousel`, `HorizontalUncontainedCarousel` | `CarouselView` |
 
 M3 Expressive components (button groups, split buttons, FAB menu, toolbars, loading indicator, shape morph) are
-newer: Compose exposes them in recent material3 versions, often as experimental APIs; Flutter's core library may not
-have them. In a brief, describe them by M3 name and spec (styles.md, expressive.md) and let the implementer pick
+newer: most Compose APIs for them are stable since Compose Material 3 1.5.0 (November 2026); earlier versions mark them
+experimental, so state the minimum version in the brief. Compose code calls the Expressive chip style "vibrant".
+Flutter supports the original M3 components, not Expressive. Android Views (MDC-Android) and Material Web are in
+maintenance mode: prefer Compose for new Android work, and expect custom CSS for Expressive on the web. In a brief, describe them by M3 name and spec (styles.md, expressive.md) and let the implementer pick
 the API, or build them from the standard components with the same tokens.
